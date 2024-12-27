@@ -1,9 +1,8 @@
+#include "Manager.hpp"
 #include "Utils.hpp"
 #include <cmath>
 #include <regex>
 #include <random>
-
-#include "Manager.hpp"
 
 static const std::regex decimalPointsRegex(R"(^-?[\d]+([\.\,]\d*)?$)", std::regex::optimize | std::regex::icase);
 
@@ -110,28 +109,46 @@ namespace Utils {
 				return;
 			}
 			log::info("success?");
-			auto str = res->string().value_or("");
+			auto resStr = res->string();
+			if (resStr.isErr()){
+				log::info("tried treating web response as string and errored.");
+				manager->direction = Utils::findBearing();
+				return;
+			}
+			std::string str = resStr.unwrap();
 			if (str.empty()) {
 				log::info("tried parsing web response and got empty string instead.");
 				manager->direction = Utils::findBearing();
 				return;
 			}
 			std::string error;
-			auto json = matjson::parse(str, error).value_or(matjson::Object());
-			if (!json.contains("code") || json.try_get("code").value().get().as_int() != 200) {
+			auto parsedJson = matjson::parse(str);
+			if (parsedJson.isErr()) {
+				log::info("tried treating web response as JSON and errored.");
+				manager->direction = Utils::findBearing();
+				return;
+			}
+			auto json = parsedJson.unwrap();
+			if (!json.contains("code") || json["code"].asInt().unwrapOr(-1) != 200) {
 				log::info("error parsing JSON. begin json below:\n====\n{}\n====", str);
 				manager->direction = Utils::findBearing();
 				return;
 			}
-			if (json.try_get("data").has_value()) {
-				auto dataConfirmed = json.get<matjson::Object>("data");
+			if (json.contains("data")) {
+				auto dataConfirmed = json["data"];
 				if (!dataConfirmed.contains("direction")) {
 					log::info("json is valid and \"data\" key exists, however there is no \"direction\" key:\n====\n{}\n====", str);
 					manager->direction = Utils::findBearing();
 					return;
 				}
 				log::info("json is valid, \"data\" key exists, and \"direction\" key exists:\n====\n{}\n====", str);
-				manager->direction = dataConfirmed.find("direction")->second.as_double();
+				auto unwrappedDirection = dataConfirmed["direction"].asDouble();
+				if (unwrappedDirection.isErr()) {
+					log::info("however the \"direction\" key could not be a double");
+					manager->direction = Utils::findBearing();
+					return;
+				}
+				manager->direction = unwrappedDirection.unwrap();
 				manager->requestFailed = false;
 				return;
 			}
