@@ -1,12 +1,13 @@
-#include <Geode/loader/SettingEvent.hpp>
+#include <Geode/loader/SettingV3.hpp>
 #include "Settings.hpp"
 #include "Utils.hpp"
 
 using namespace geode::prelude;
 
-$execute {
-	Mod::get()->addCustomSetting<MySettingValue>("privacyPolicy", "none");
-	Mod::get()->addCustomSetting<MySettingValue>("latLongDotNet", "none");
+$on_mod(Loaded) {
+	(void) Mod::get()->registerCustomSettingType("privacyPolicy", &MyButtonSettingV3::parse);
+	(void) Mod::get()->registerCustomSettingType("waiverOfLiability", &MyButtonSettingV3::parse);
+	(void) Mod::get()->registerCustomSettingType("latLongDotNet", &MyButtonSettingV3::parse);
 	listenForSettingChanges<double>("userLatitude", [](double userLatitude) {
 		if (Utils::getBool("useAPI")) Utils::findBearingWebAPI(userLatitude, Utils::getDouble("userLongitude"));
 		else Utils::findBearing();

@@ -78,15 +78,22 @@ namespace Utils {
 		const auto gm = GameManager::get();
 		std::string chosenUserAgent = fmt::format("GeometryDash/{}/Geode/{}/{}/QiblaFinder/{}/{}/{}", manager->gameVer, manager->platformName, manager->loaderVer, manager->modVer, gm->m_playerName, gm->m_bootups);
 		const int randInt = getRandInt();
-		// TODO: mimickery of Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:128.0) Gecko/20100101 Firefox/128.0
 		if (randInt == 1) {
-			chosenUserAgent = fmt::format("QiblaFinder/{} (Geode; {} {}; {}:{}) GeometryDash/{}", manager->modVer, manager->platformName, manager->loaderVer, gm->m_playerName, gm->m_bootups, manager->gameVer);
+			chosenUserAgent = fmt::format("QiblaFinder/{} (Geode; {} {}; {}:{}) GeometryDash/{}",
+				manager->modVer, manager->platformName, manager->loaderVer,
+				gm->m_playerName, gm->m_bootups, manager->gameVer);
 		} else if (randInt == 2) {
-			chosenUserAgent = fmt::format("{} ({} bootup(s)) using QiblaFinder v{} on {}, Geode v{} and GeometryDash v{}", gm->m_playerName, gm->m_bootups, manager->modVer, manager->platformName, manager->loaderVer, manager->gameVer);
+			chosenUserAgent = fmt::format("{} ({} bootup(s)) using QiblaFinder v{} on {}, Geode v{} and GeometryDash v{}",
+				gm->m_playerName, gm->m_bootups, manager->modVer,
+				manager->platformName, manager->loaderVer, manager->gameVer);
 		} else if (randInt == 3) {
-			chosenUserAgent = fmt::format("QiblaFinder v{}, Geode v{} ({}), GeometryDash v{}, {} v{}", manager->modVer, manager->loaderVer, manager->platformName, manager->gameVer, gm->m_playerName, gm->m_bootups);
+			chosenUserAgent = fmt::format("QiblaFinder v{}, Geode v{} ({}), GeometryDash v{}, {} v{}",
+				manager->modVer, manager->loaderVer, manager->platformName,
+				manager->gameVer, gm->m_playerName, gm->m_bootups);
 		} else if (randInt == 4) {
-			chosenUserAgent = fmt::format("{}/{} geode.loader/{} robtop.geometrydash/{}_{} {}/{}", Mod::get()->getID(), manager->modVer, manager->modVer, manager->platformName, manager->gameVer, gm->m_playerName, gm->m_bootups);
+			chosenUserAgent = fmt::format("{}/{} geode.loader/{} robtop.geometrydash/{}_{} {}/{}",
+				Mod::get()->getID(), manager->modVer, manager->modVer, manager->platformName,
+				manager->gameVer, gm->m_playerName, gm->m_bootups);
 		} else if (randInt != 0) {
 			chosenUserAgent = "";
 		}
@@ -172,8 +179,8 @@ namespace Utils {
 		if (useAPI) bearing = manager->direction;
 		if (bearing == -1.0f) return;
 		std::string result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from your coordinates <cl>({:.2f}, {:.2f})</c>.", bearing, Utils::getDouble("userLatitude"), Utils::getDouble("userLongitude"));
-		if (!useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cr>not</c> <cy>enabled.</c>");
-		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is currently</c> <cr>unavailable</c><cy>.</c>");
+		if (!useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cr>not enabled</c> <cy>in your mod settings.</c>");
+		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cg>enabled</c> <cy>in your mod settings, but currently</c> <cr>unavailable</c><cy>.</c>");
 		FLAlertLayer::create("QiblaFinder", result, "OK")->show();
 	}
 
