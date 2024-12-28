@@ -41,7 +41,7 @@
 		},
 		"userLatitude": {
 			"name": "Your Latitude",
-			"description": "Insert your latitude (North/South) coordinates here.\n\n<cy>A latitude of 0.00 represents the Equator, which crosses through Indonesia, Kiribati, Kenya, Colombia, Brazil, and Ecuador.</c>\n<cy>For the purposes of this mod, negative latitudes are South of the equator [South Island, New Zealand; Isla Melchor, Chile; Chubut Province, Argentina], while positive latitudes are North of the equator [Aquitaine, France; Lombardy, Italy; Croatia; Crimea; Zhambyl Province, Kazakhstan; Govi-Altai Province, Mongolia; Hokkaido, Japan; Lake Huron, US/Canada; Bay of Fundy, Canada].</c>",
+			"description": "Insert your latitude (North/South) coordinates here.\n\n<cy>A latitude of 0.00 represents the Equator, which crosses through Indonesia, Kiribati, Kenya, Colombia, Brazil, and Ecuador.</c>\n<cy>For the purposes of this mod, negative latitudes are South of the equator</c> <cl>[South Island, New Zealand; Isla Melchor, Chile; Chubut Province, Argentina]</c><cy>, while positive latitudes are North of the equator</c> <cl>[Aquitaine, France; Lombardy, Italy; Croatia; Crimea; Zhambyl Province, Kazakhstan; Govi-Altai Province, Mongolia; Hokkaido, Japan; Lake Huron, US/Canada; Bay of Fundy, Canada]</c><cy>.</c>",
 			"type": "float",
 			"default": 0.00,
 			"min": -90.00,
@@ -58,7 +58,7 @@
 		},
 		"userLongitude": {
 			"name": "Your Longitude",
-			"description": "Insert your longitude (East/West) coordinates here.\n\n<cy>A longitude of 0.00 represents the Prime Meridian, which crosses through France, Spain, Algeria, Togo, and Ghana.</c>\n<cy>For the purposes of this mod, negative longitudes are West of the Prime Meridian [Nunavut, Canada; Lake Superior, USA; Jalapa, Guatemala], while positive longitudes are East of the Prime Meridian [Krasnoyarsk Krai, Russia; Bayan-Olgii Province, Mongolia; Xinjiang, China; Assam, India; Bhutan; Bangladesh].</c>",
+			"description": "Insert your longitude (East/West) coordinates here.\n\n<cy>A longitude of 0.00 represents the Prime Meridian, which crosses through France, Spain, Algeria, Togo, and Ghana.</c>\n<cy>For the purposes of this mod, negative longitudes are West of the Prime Meridian</c> <cl>[Nunavut, Canada; Lake Superior, USA; Jalapa, Guatemala]</c><cy>, while positive longitudes are East of the Prime Meridian</c> <cl>[Krasnoyarsk Krai, Russia; Bayan-Olgii Province, Mongolia; Xinjiang, China; Assam, India; Bhutan; Bangladesh]</c><cy>.</c>",
 			"type": "float",
 			"default": 0.00,
 			"min": -180.00,
