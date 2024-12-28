@@ -15,9 +15,15 @@ public:
 		res->parseEnableIf(root);
 		return root.ok(std::static_pointer_cast<SettingV3>(res));
 	}
-	bool load(matjson::Value const& json) override { return true; }
-	bool save(matjson::Value& json) const override { return true; }
-	bool isDefaultValue() const override { return true; }
+	bool load(matjson::Value const& json) override {
+		return true;
+	}
+	bool save(matjson::Value& json) const override {
+		return true;
+	}
+	bool isDefaultValue() const override {
+		return true;
+	}
 	void reset() override {}
 	// SettingNodeV3* createNode(float width) override; // this line is [absolutely] certified cringe
 	SettingNodeV3 *createNode(float width) override; // this line is NOT certified cringe
@@ -30,9 +36,13 @@ private:
 public:
 	void onCommit() {}
 	void onResetToDefault() {}
-	bool hasUncommittedChanges() const { return false; }
-	bool hasNonDefaultValue() const { return false; }
-	void onButton(CCObject*) {
+	bool hasUncommittedChanges() const {
+		return false;
+	}
+	bool hasNonDefaultValue() const {
+		return false;
+	}
+	void onConfigDirButton(CCObject*) {
 		if (m_title != "Privacy Policy") {
 			geode::createQuickPopup(
 				m_title.c_str(),
@@ -56,13 +66,13 @@ public:
 				320.f,
 				1.0f
 			)->show();
-
 		}
 	}
 	bool init(std::shared_ptr<MyButtonSettingV3> setting, float width) {
 		if (!SettingNodeV3::init(setting, width)) return false;
 		this->setContentSize({ width, 40.f });
 		std::string name = setting->getName().value();
+		m_title = name;
 		m_desc = setting->getDescription().value();
 		auto theMenu = CCMenu::create();
 		auto theLabel = CCLabelBMFont::create(name.c_str(), "bigFont.fnt");
@@ -71,14 +81,14 @@ public:
 		theLabel->setScale(.35f);
 		theLabel->limitLabelWidth(300.f, .35f, .25f); // added by Ery. max width is 346.f
 
-		auto theLabelAsAButton = CCMenuItemSpriteExtra::create(theLabel, this, menu_selector(MyButtonSettingNodeV3::onButton));
+		auto theLabelAsAButton = CCMenuItemSpriteExtra::create(theLabel, this, menu_selector(MyButtonSettingNodeV3::onConfigDirButton));
 
 		theLabelAsAButton->setPositionX(0);
-		theLabelAsAButton->setID("shortcut-button"_spr);
+		theLabelAsAButton->setID("config-dir-shortcut-button"_spr);
 
 		theMenu->addChild(theLabelAsAButton);
 		theMenu->setPosition(width / 2, 20.f);
-		theMenu->setID("shortcut-menu"_spr);
+		theMenu->setID("config-dir-shortcut-menu"_spr);
 
 		this->addChild(theMenu);
 
