@@ -27,7 +27,11 @@ class MyButtonSettingNodeV3 : public SettingNodeV3 {
 private:
 	std::string m_title = "";
 	std::string m_desc = "";
-protected:
+public:
+	void onCommit() {}
+	void onResetToDefault() {}
+	bool hasUncommittedChanges() const { return false; }
+	bool hasNonDefaultValue() const { return false; }
 	void onButton(CCObject*) {
 		if (m_title != "Privacy Policy") {
 			geode::createQuickPopup(
@@ -84,12 +88,6 @@ protected:
 
 		return true;
 	}
-
-public:
-	void onCommit() {}
-	void onResetToDefault() {}
-	bool hasUncommittedChanges() const { return false; }
-	bool hasNonDefaultValue() const { return false; }
 	static MyButtonSettingNodeV3* create(std::shared_ptr<MyButtonSettingV3> setting, float width) {
 		auto ret = new MyButtonSettingNodeV3();
 		if (ret && ret->init(setting, width)) {
