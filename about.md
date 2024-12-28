@@ -4,7 +4,7 @@ Playing Geometry Dash just before prayer time? No more need to close the game in
 
 Set your latitude and longitude coordinates in your mod settings, and let QiblaFinder do the math.
 
-For the privacy-conscious, feel free to use [this web page](https://latlong.net/countries) and find the location closest to you to set your coordinates.
+For the privacy-conscious, feel free to use [this web page](https://en.wikipedia.org/wiki/Lists_of_cities_by_country) and find the location closest to you to set your coordinates.
 
 This mod makes use of the [AlAdhan API](https://github.com/islamic-network/api.aladhan.com) to calculate the direction you need to face towards Mecca. Alternatively, QiblaFinder can do the calculations itself (with).
 
@@ -12,7 +12,7 @@ This mod makes use of the [AlAdhan API](https://github.com/islamic-network/api.a
 
 QiblaFinder stores your latitude and longitude coordinates in its own mod settings. <co>Other Geode mods (including those unavailable on the Geode index) may access this information.</c>
 
-<cy>To minimize the likelihood of other mods misusing this information, please use [this web page](https://latlong.net/countries) and find the location closest to you to set your coordinates.</c>
+<cy>If you would not like other Geode mods to use/misuse/abuse this information, please visit [Wikipedia's list of cities by country](https://en.wikipedia.org/wiki/Lists_of_cities_by_country) or [the Wikimap](https://wikimap.toolforge.org) and find the location closest to you to set your coordinates.</c>
 
 The AlAdhan API does not remember your latitude and longitude coordinates. While the AlAdhan API is aware of your latitude/longitude coordinates when performing the calculations, none of this information is stored for future use.
 

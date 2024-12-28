@@ -12,20 +12,20 @@
 	"description": "Find the Kabba/Qibla while playing Geometry Dash!",
 	"repository": "https://github.com/RayDeeUx/QiblaFinder",
 	"settings": {
-		"privacyPolicy": {
-			"name": "Privacy Policy",
-			"description": "QiblaFinder stores your latitude and longitude coordinates in its own mod settings. <co>Other Geode mods (including those unavailable on the Geode index) may access this information.</c>\n<cy>To minimize the likelihood of other mods misusing this information, please use</c> <cl>https://latlong.net/countries</c> <cy>and find the location closest to you to set your coordinates.</c>\n\nThe AlAdhan API does not remember your latitude and longitude coordinates. While the AlAdhan API is aware of your latitude/longitude coordinates when performing the calculations, none of this information is stored for future use.\n<cy>You are able to disable access to the AlAdhan API in the mod's settings.</c>\n<cy>If API access is unavailable or if you disable API access in the mod settings, QiblaFinder performs local calculations instead.</c>\n\n<cp>By installing or continuing to use QiblaFinder, you agree to these terms. To opt-out, simply disable or uninstall the QiblaFinder mod.</c>",
-			"type": "custom:privacypolicy"
+		"privacyPolicyWaiverOfLiability": {
+			"name": "Privacy Policy + Waiver of Liability",
+			"description": "QiblaFinder stores your latitude and longitude coordinates in its own mod settings. <co>Other Geode mods (including those unavailable on the Geode index) may access this information.</c>\n<cy>If you would not like other Geode mods to use/misuse/abuse this information, please visit</c> <cl>https://en.wikipedia.org/wiki/Lists_of_cities_by_country</c> <cy>or</c> <cl>https://wikimap.toolforge.org</c> <cy>and find the location closest to you to set your coordinates.</c>\n\nThe AlAdhan API does not remember your latitude and longitude coordinates. While the AlAdhan API is aware of your latitude/longitude coordinates when performing the calculations, none of this information is stored for future use.\n<cy>You are able to disable access to the AlAdhan API in the mod's settings.</c>\n<cy>If API access is unavailable or if you disable API access in the mod settings, QiblaFinder performs local calculations instead.</c>\n\n<cp>By installing or continuing to use QiblaFinder, you agree to these terms. To opt-out, simply disable or uninstall the QiblaFinder mod.</c>\n\n<cr>QiblaFinder is not responsible for inaccurate calculations, regardless of your own mod settings (including any related to accessing the AlAdhan API). By using QiblaFinder, you understand these terms.</c>",
+			"type": "custom:privacypolicywaiverofliability"
 		},
-		"waiverOfLiability": {
-			"name": "Waiver of Liability",
-			"description": "<cr>QiblaFinder is not responsible for inaccurate calculations, regardless of your own mod settings (including any related to accessing the AlAdhan API). By using QiblaFinder, you understand these terms.</c>",
-			"type": "custom:waiverofliability"
+		"https://en.wikipedia.org/wiki/Lists_of_cities_by_country": {
+			"name": "Wikipedia - List of cities!",
+			"description": "This link is important for those who don't want to give their exact coordinates.\n\n<cy>By clicking</c> <cl>\"Open FOOBARBAZ\"</c><cy>, you agree that any coordinates you use from</c> <cl>FOOBARBAZ</c> <cy>represent the coordinates of the city closest to you, and agree to hold yourself</c> <cr>(and only yourself)</c> <cy>responsible for any inaccurate calculations performed by either</c> <cl>QiblaFinder</c> <cy>or the</c> <cl>AlAdhan API</c><cy>.</c>",
+			"type": "custom:wikipediacitieslist"
 		},
-		"latLongDotNet": {
-			"name": "LatLong.net - Find your nearest latitude/longitude coordinates!",
-			"description": "This link is important for those who don't want to give their exact coordinates.\n\n<cy>By clicking</c> <cl>\"Open latlong.net\"</c><cy>, you agree that any coordinates you use from</c> <cl>latlong.net</c> <cy>represent the coordinates of the city closest to you, and agree to hold yourself</c> <cr>(and only yourself)</c> <cy>responsible for any inaccurate calculations performed by either</c> <cl>QiblaFinder</c> <cy>or the</c> <cl>AlAdhan API</c><cy>.</c>",
-			"type": "custom:latlongdotnet"
+		"https://wikimap.toolforge.org": {
+			"name": "Wikimap - Find your nearest coordinates!",
+			"description": "This link is important for those who don't want to give their exact coordinates.\n\n<cy>By clicking</c> <cl>\"Open FOOBARBAZ\"</c><cy>, you agree that any coordinates you use from</c> <cl>FOOBARBAZ</c> <cy>represent the coordinates of the city closest to you, and agree to hold yourself</c> <cr>(and only yourself)</c> <cy>responsible for any inaccurate calculations performed by either</c> <cl>QiblaFinder</c> <cy>or the</c> <cl>AlAdhan API</c><cy>.</c>",
+			"type": "custom:wikimap"
 		},
 		"enabled": {
 			"name": "Enabled",

@@ -5,9 +5,9 @@
 using namespace geode::prelude;
 
 $on_mod(Loaded) {
-	(void) Mod::get()->registerCustomSettingType("privacypolicy", &MyButtonSettingV3::parse);
-	(void) Mod::get()->registerCustomSettingType("waiverofliability", &MyButtonSettingV3::parse);
-	(void) Mod::get()->registerCustomSettingType("latlongdotnet", &MyButtonSettingV3::parse);
+	(void) Mod::get()->registerCustomSettingType("privacypolicywaiverofliability", &MyButtonSettingV3::parse);
+	(void) Mod::get()->registerCustomSettingType("wikipediacitieslist", &MyButtonSettingV3::parse);
+	(void) Mod::get()->registerCustomSettingType("wikimap", &MyButtonSettingV3::parse);
 	listenForSettingChanges<double>("userLatitude", [](double userLatitude) {
 		if (Utils::getBool("useAPI")) Utils::findBearingWebAPI(userLatitude, Utils::getDouble("userLongitude"));
 		else Utils::findBearing();

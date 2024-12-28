@@ -33,6 +33,7 @@ class MyButtonSettingNodeV3 : public SettingNodeV3 {
 private:
 	std::string m_title = "";
 	std::string m_desc = "";
+	std::string m_website = "";
 public:
 	void onCommit() {}
 	void onResetToDefault() {}
@@ -43,18 +44,7 @@ public:
 		return false;
 	}
 	void onConfigDirButton(CCObject*) {
-		if (m_title != "Privacy Policy" && m_title != "Waiver of Liability") {
-			geode::createQuickPopup(
-				"LatLong.net",
-				m_desc,
-				"Cancel", "Open latlong.net",
-				[this](FLAlertLayer* alert, bool openLatLong) {
-					if (openLatLong) {
-						geode::utils::web::openLinkInBrowser("https://latlong.net/countries");
-					}
-				}
-			);
-		} else {
+		if (m_title == "Privacy Policy + Waiver of Liability") {
 			FLAlertLayer::create(
 				nullptr,
 				m_title.c_str(),
@@ -66,16 +56,32 @@ public:
 				320.f,
 				1.0f
 			)->show();
+		} else {
+			std::string websiteName = geode::utils::string::split(m_title, " ").front();
+			std::string properDesc = geode::utils::string::replace(m_desc, "FOOBARBAZ", websiteName);
+			geode::createQuickPopup(
+				websiteName.c_str(),
+				properDesc,
+				"Cancel", fmt::format("Open {}", websiteName).c_str(),
+				[this](FLAlertLayer* alert, bool openWebsite) {
+					if (openWebsite) {
+						geode::utils::web::openLinkInBrowser(m_website);
+					}
+				}
+			);
 		}
 	}
 	bool init(std::shared_ptr<MyButtonSettingV3> setting, float width) {
 		if (!SettingNodeV3::init(setting, width)) return false;
 		this->setContentSize({ width, 40.f });
-		std::string name = setting->getName().value();
-		m_title = name;
+		m_title = setting->getName().value();
 		m_desc = setting->getDescription().value();
+		m_website = "";
+		if (geode::utils::string::contains(m_desc, "This link is important for those who don't want to give their exact coordinates.")) {
+			m_website = setting->getKey();
+		}
 		auto theMenu = CCMenu::create();
-		auto theLabel = CCLabelBMFont::create(name.c_str(), "bigFont.fnt");
+		auto theLabel = CCLabelBMFont::create(m_title.c_str(), "bigFont.fnt");
 
 		// copied a bit from louis ck jr
 		theLabel->setScale(.35f);
@@ -84,11 +90,11 @@ public:
 		auto theLabelAsAButton = CCMenuItemSpriteExtra::create(theLabel, this, menu_selector(MyButtonSettingNodeV3::onConfigDirButton));
 
 		theLabelAsAButton->setPositionX(0);
-		theLabelAsAButton->setID("config-dir-shortcut-button"_spr);
+		theLabelAsAButton->setID("shortcut-button"_spr);
 
 		theMenu->addChild(theLabelAsAButton);
 		theMenu->setPosition(width / 2, 20.f);
-		theMenu->setID("config-dir-shortcut-menu"_spr);
+		theMenu->setID("shortcut-menu"_spr);
 
 		this->addChild(theMenu);
 
