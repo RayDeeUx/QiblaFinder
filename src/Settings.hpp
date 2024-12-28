@@ -43,9 +43,9 @@ public:
 		return false;
 	}
 	void onConfigDirButton(CCObject*) {
-		if (m_title != "Privacy Policy") {
+		if (m_title != "Privacy Policy" && m_title != "Waiver of Liability") {
 			geode::createQuickPopup(
-				m_title.c_str(),
+				"LatLong.net",
 				m_desc,
 				"Cancel", "Open latlong.net",
 				[this](FLAlertLayer* alert, bool openLatLong) {
