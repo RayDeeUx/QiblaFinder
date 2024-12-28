@@ -43,7 +43,7 @@ public:
 	bool hasNonDefaultValue() const {
 		return false;
 	}
-	void onConfigDirButton(CCObject*) {
+	void onButton(CCObject*) {
 		if (m_title == "Privacy Policy + Waiver of Liability") {
 			FLAlertLayer::create(
 				nullptr,
@@ -80,6 +80,7 @@ public:
 		if (geode::utils::string::contains(m_desc, "This link is important for those who don't want to give their exact coordinates.")) {
 			m_website = setting->getKey();
 		}
+		std::string firstWordLowercase = string::toLower(string::split(m_title, " ").front());
 		auto theMenu = CCMenu::create();
 		auto theLabel = CCLabelBMFont::create(m_title.c_str(), "bigFont.fnt");
 
@@ -87,14 +88,14 @@ public:
 		theLabel->setScale(.35f);
 		theLabel->limitLabelWidth(300.f, .35f, .25f); // added by Ery. max width is 346.f
 
-		auto theLabelAsAButton = CCMenuItemSpriteExtra::create(theLabel, this, menu_selector(MyButtonSettingNodeV3::onConfigDirButton));
+		auto theLabelAsAButton = CCMenuItemSpriteExtra::create(theLabel, this, menu_selector(MyButtonSettingNodeV3::onButton));
 
 		theLabelAsAButton->setPositionX(0);
-		theLabelAsAButton->setID("shortcut-button"_spr);
+		theLabelAsAButton->setID(fmt::format("{}-shortcut-button"_spr, firstWordLowercase));
 
 		theMenu->addChild(theLabelAsAButton);
 		theMenu->setPosition(width / 2, 20.f);
-		theMenu->setID("shortcut-menu"_spr);
+		theMenu->setID(fmt::format("{}-shortcut-menu"_spr, firstWordLowercase));
 
 		this->addChild(theMenu);
 
