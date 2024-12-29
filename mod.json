@@ -27,7 +27,7 @@
 			"description": "This link is important for those who don't want to give their exact coordinates.\n\n<cy>By clicking</c> <cl>\"Open FOOBARBAZ\"</c><cy>, you agree that any coordinates you use from</c> <cl>FOOBARBAZ</c> <cy>represent the coordinates of the city closest to you, and agree to hold yourself</c> <cr>(and only yourself)</c> <cy>responsible for any inaccurate calculations performed by either</c> <cl>QiblaFinder</c> <cy>or the</c> <cl>AlAdhan API</c><cy>.</c>",
 			"type": "custom:wikimap"
 		},
-		"enabled": {
+		"enabledQibla": {
 			"name": "Enabled",
 			"description": "Toggles the mod.",
 			"type": "bool",

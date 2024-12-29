@@ -22,7 +22,7 @@ namespace Utils {
 
 	ccColor4B getColorAlpha(const std::string_view setting) { return getSetting<ccColor4B>(setting); }
 
-	bool modEnabled() { return getBool("enabled"); }
+	bool modEnabled() { return getBool("enabledQibla"); }
 	
 	bool isModLoaded(const std::string &modID) { return Loader::get()->isModLoaded(modID); }
 
