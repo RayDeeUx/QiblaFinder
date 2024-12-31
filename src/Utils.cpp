@@ -195,12 +195,13 @@ namespace Utils {
 		if (!background || !textArea || !title || !mainMenu) return;
 		background->setContentSize({420.f, 300.f});
 		auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 80;
-		auto compassOffset = (manager->requestFailed || !useAPI) ? 0 : 20;
+		auto compassOffset = (manager->requestFailed || !useAPI) ? 35 : 15;
 		textArea->setPositionY(textArea->getPositionY() + textOffset);
 		title->setPositionY(title->getPositionY() + textOffset);
 		mainMenu->setPositionY(42.4f);
+		auto scene = CCScene::get();
 		auto compass = CCSprite::create("compass.png"_spr);
-		compass->setPosition({background->getContentWidth() / 2.f, 125.f + compassOffset});
+		compass->setPosition({scene->getContentWidth() / 2.f, (scene->getContentHeight() / 2.f) - compassOffset});
 		compass->setZOrder(title->getZOrder() + 1);
 		compass->setID("compass-sprite"_spr);
 		mainLayer->addChild(compass);
