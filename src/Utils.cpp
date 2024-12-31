@@ -200,12 +200,12 @@ namespace Utils {
 		title->setPositionY(title->getPositionY() + textOffset);
 		mainMenu->setPositionY(42.4f);
 		auto compass = CCSprite::create("compass.png"_spr);
-		compass->setPosition({256.f, 125.f + compassOffset});
+		compass->setPosition({background->getContentWidth() / 2.f, 125.f + compassOffset});
 		compass->setZOrder(title->getZOrder() + 1);
 		compass->setID("compass-sprite"_spr);
 		mainLayer->addChild(compass);
 		auto needle = CCSprite::create("needle.png"_spr);
-		needle->setPosition({256.f, compass->getPositionY()});
+		needle->setPosition({compass->getPositionX(), compass->getPositionY()});
 		needle->setZOrder(compass->getZOrder() + 1);
 		needle->setID("needle-sprite"_spr);
 		needle->setRotation(bearing);
