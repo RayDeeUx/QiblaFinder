@@ -195,7 +195,7 @@ namespace Utils {
 		if (!background || !textArea || !title || !mainMenu) return;
 		background->setContentSize({420.f, 300.f});
 		auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 80;
-		auto compassOffset = (manager->requestFailed || !useAPI) ? 20 : 0;
+		auto compassOffset = (manager->requestFailed || !useAPI) ? 0 : 20;
 		textArea->setPositionY(textArea->getPositionY() + textOffset);
 		title->setPositionY(title->getPositionY() + textOffset);
 		mainMenu->setPositionY(42.4f);
