@@ -203,8 +203,8 @@ namespace Utils {
 		auto compass = CCSprite::create("compass.png"_spr);
 		compass->setPosition({scene->getContentWidth() / 2.f, (scene->getContentHeight() / 2.f) - compassOffset});
 		compass->setZOrder(title->getZOrder() + 1);
-		compass->setScaleX(compass->getContentWidth() / 256.f);
-		compass->setScaleY(compass->getContentHeight() / 256.f);
+		compass->setScaleX(256.f / compass->getContentWidth());
+		compass->setScaleY(256.f / compass->getContentHeight());
 		compass->setID("compass-sprite"_spr);
 		mainLayer->addChild(compass);
 		auto needle = CCSprite::create("needle.png"_spr);
