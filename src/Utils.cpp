@@ -185,7 +185,29 @@ namespace Utils {
 		std::string result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from your coordinates <cl>({:.2f}{}, {:.2f}{})</c>.", bearing, std::abs(latitude), latitudeDirection, std::abs(longitude), longitudeDirection);
 		if (!useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cr>not enabled</c> <cy>in your mod settings.</c>");
 		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cg>enabled</c> <cy>in your mod settings, but currently</c> <cr>unavailable</c><cy>.</c>");
-		FLAlertLayer::create("QiblaFinder", result, "OK")->show();
+		auto alert = FLAlertLayer::create(nullptr, "QiblaFinder", result, "OK", nullptr, 420.f, false, 300.f, .69f);
+		auto mainLayer = alert->m_mainLayer;
+		if (!mainLayer) return;
+		auto textArea = mainLayer->getChildByType<TextArea>(0);
+		auto background = mainLayer->getChildByType<CCScale9Sprite>(0);
+		auto mainMenu = mainLayer->getChildByType<CCMenu>(0);
+		auto title = mainLayer->getChildByType<CCLabelBMFont>(0);
+		if (background) background->setContentSize({420.f, 300.f});
+		if (textArea) textArea->setPositionY(textArea->getPositionY() + 60);
+		if (title) title->setPositionY(title->getPositionY() + 60);
+		if (mainMenu) mainMenu->setPositionY(mainMenu->getPositionY() - 60);
+		auto compass = CCSprite::create("compass.png"_spr);
+		compass->setPosition({256.f, 125.f});
+		compass->setZOrder(title ? title->getZOrder() + 1 : 4);
+		compass->setID("compass-sprite"_spr);
+		mainLayer->addChild(compass);
+		auto needle = CCSprite::create("needle.png"_spr);
+		needle->setPosition({256.f, 125.f});
+		needle->setZOrder(compass->getZOrder() + 1);
+		needle->setID("needle-sprite"_spr);
+		needle->setRotation(bearing);
+		mainLayer->addChild(needle);
+		alert->show();
 	}
 
 	int getRandInt(int min, int max) {
