@@ -139,8 +139,7 @@ namespace Utils {
 			manager->requestFailed = false;
 		}, [](auto) {
 		}, []() {
-			log::info("web request cancelled.");
-			Manager::getSharedInstance()->direction = Utils::findBearing();
+			Utils::logErrorLocalBearing("web request cancelled.");
 		});
 	}
 
