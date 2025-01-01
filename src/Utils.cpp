@@ -110,64 +110,37 @@ namespace Utils {
 		req.get(formattedURL).listen([] (web::WebResponse* res) {
 			auto manager = Manager::getSharedInstance();
 			manager->requestFailed = true;
-			if (!res->ok() || res->code() != 200) {
-				log::info("res->code(): {}", res->code());
-				manager->direction = Utils::findBearing();
-				return;
-			}
+			if (!res->ok() || res->code() != 200) return Utils::logErrorLocalBearing("ALADHAN REQUEST FAILED.", fmt::format("res->code(): {}", res->code()));
 			log::info("success?");
 			auto resStr = res->string();
-			if (resStr.isErr()){
-				log::info("tried treating web response as string and errored.");
-				manager->direction = Utils::findBearing();
-				return;
-			}
+			if (resStr.isErr()) return Utils::logErrorLocalBearing("tried treating web response as string and errored.");
 			std::string str = resStr.unwrap();
-			if (str.empty()) {
-				log::info("tried parsing web response and got empty string instead.");
-				manager->direction = Utils::findBearing();
-				return;
-			}
+			if (str.empty()) return Utils::logErrorLocalBearing("tried parsing web response and got empty string instead.");
 			std::string error;
 			auto parsedJson = matjson::parse(str);
-			if (parsedJson.isErr()) {
-				log::info("tried treating web response as JSON and errored.");
-				manager->direction = Utils::findBearing();
-				return;
-			}
+			if (parsedJson.isErr()) return Utils::logErrorLocalBearing("tried treating web response as JSON and errored.");
 			auto json = parsedJson.unwrap();
-			if (!json.contains("code") || json["code"].asInt().unwrapOr(-1) != 200) {
-				log::info("error parsing JSON. begin json below:\n====\n{}\n====", str);
-				manager->direction = Utils::findBearing();
-				return;
-			}
-			if (json.contains("data")) {
-				auto dataConfirmed = json["data"];
-				if (!dataConfirmed.contains("direction")) {
-					log::info("json is valid and \"data\" key exists, however there is no \"direction\" key:\n====\n{}\n====", str);
-					manager->direction = Utils::findBearing();
-					return;
-				}
-				log::info("json is valid, \"data\" key exists, and \"direction\" key exists:\n====\n{}\n====", str);
-				auto unwrappedDirection = dataConfirmed["direction"].asDouble();
-				if (unwrappedDirection.isErr()) {
-					log::info("however the \"direction\" key could not be a double");
-					manager->direction = Utils::findBearing();
-					return;
-				}
-				manager->direction = unwrappedDirection.unwrap();
-				manager->requestFailed = false;
-				return;
-			}
-			log::info("json is valid, however there is no \"data\" key::\n====\n{}\n====", str);
-			manager->direction = Utils::findBearing();
-		}, [](auto p) {
-			log::info("web request in progress.");
+			if (!json.contains("code") || json["code"].asInt().unwrapOr(-1) != 200) return Utils::logErrorLocalBearing("json is valid, however HTTP code 200 was not found:", str);
+			if (!json.contains("data")) return Utils::logErrorLocalBearing("json is valid, however there is no \"data\" key:", str);
+			auto dataConfirmed = json["data"];
+			if (!dataConfirmed.contains("direction")) return Utils::logErrorLocalBearing("json is valid and \"data\" key exists, however there is no \"direction\" key:", str);
+			log::info("json is valid, \"data\" key exists, and \"direction\" key exists:\n====\n{}\n====", str);
+			auto unwrappedDirection = dataConfirmed["direction"].asDouble();
+			if (unwrappedDirection.isErr()) return Utils::logErrorLocalBearing("however the \"direction\" key could not be parsed into a double");
+			manager->direction = unwrappedDirection.unwrap();
+			manager->requestFailed = false;
+		}, [](auto) {
 		}, []() {
 			log::info("web request cancelled.");
 			Manager::getSharedInstance()->direction = Utils::findBearing();
 		});
+	}
 
+	void logErrorLocalBearing(const std::string_view error, const std::string& originalOutput) {
+		log::info(error);
+		Manager::getSharedInstance()->direction = Utils::findBearing();
+		if (originalOutput.empty()) return;
+		if (error == "ALADHAN REQUEST FAILED.") log::info("\n====\n{}\n====", originalOutput);
 	}
 
 	void showBearing() {
@@ -217,8 +190,7 @@ namespace Utils {
 	int getRandInt(int min, int max) {
 		std::random_device rd;
 		std::mt19937 rng(rd());
-		std::uniform_int_distribution<int> uni(min,max);
-
+		std::uniform_int_distribution<int> uni(min, max);
 		return uni(rng);
 	}
 }

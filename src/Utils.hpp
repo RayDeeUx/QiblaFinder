@@ -24,6 +24,7 @@ namespace Utils {
 
 	double findBearing(double latitude = KABBA_LATITUDE * PI / 180, double longitude = KABBA_LONGITUDE * PI / 180);
 	void findBearingWebAPI(double userLatitude, double userLongitude);
+	void logErrorLocalBearing(const std::string_view error, const std::string& originalOutput = "");
 	void showBearing();
 	int getRandInt(int min = 0, int max = 5);
 }
