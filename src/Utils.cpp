@@ -110,23 +110,31 @@ namespace Utils {
 		req.get(formattedURL).listen([] (web::WebResponse* res) {
 			auto manager = Manager::getSharedInstance();
 			manager->requestFailed = true;
+
 			if (!res->ok() || res->code() != 200) return Utils::logErrorLocalBearing("ALADHAN REQUEST FAILED.", fmt::format("res->code(): {}", res->code()));
 			log::info("success?");
+
 			auto resStr = res->string();
 			if (resStr.isErr()) return Utils::logErrorLocalBearing("tried treating web response as string and errored.");
+
 			std::string str = resStr.unwrap();
 			if (str.empty()) return Utils::logErrorLocalBearing("tried parsing web response and got empty string instead.");
-			std::string error;
+
 			auto parsedJson = matjson::parse(str);
 			if (parsedJson.isErr()) return Utils::logErrorLocalBearing("tried treating web response as JSON and errored.");
+
 			auto json = parsedJson.unwrap();
 			if (!json.contains("code") || json["code"].asInt().unwrapOr(-1) != 200) return Utils::logErrorLocalBearing("json is valid, however HTTP code 200 was not found:", str);
 			if (!json.contains("data")) return Utils::logErrorLocalBearing("json is valid, however there is no \"data\" key:", str);
+
 			auto dataConfirmed = json["data"];
 			if (!dataConfirmed.contains("direction")) return Utils::logErrorLocalBearing("json is valid and \"data\" key exists, however there is no \"direction\" key:", str);
+
 			log::info("json is valid, \"data\" key exists, and \"direction\" key exists:\n====\n{}\n====", str);
+
 			auto unwrappedDirection = dataConfirmed["direction"].asDouble();
 			if (unwrappedDirection.isErr()) return Utils::logErrorLocalBearing("however the \"direction\" key could not be parsed into a double");
+
 			manager->direction = unwrappedDirection.unwrap();
 			manager->requestFailed = false;
 		}, [](auto) {
@@ -147,43 +155,55 @@ namespace Utils {
 		if (!Utils::modEnabled()) return;
 		const auto manager = Manager::getSharedInstance();
 		const bool useAPI = Utils::getBool("useAPI");
+
 		if (useAPI) Utils::findBearingWebAPI(Utils::getDouble("userLatitude"), Utils::getDouble("userLongitude"));
 		float bearing = Utils::findBearing();
+
 		if (useAPI) bearing = manager->direction;
 		if (bearing == -1.0f) return;
+
 		double latitude = Utils::getDouble("userLatitude");
 		std::string latitudeDirection = latitude > 0 ? "N" : "S";
 		double longitude = Utils::getDouble("userLongitude");
 		std::string longitudeDirection = longitude > 0 ? "E" : "W";
+
 		std::string result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from your coordinates <cl>({:.2f}{}, {:.2f}{})</c>.", bearing, std::abs(latitude), latitudeDirection, std::abs(longitude), longitudeDirection);
 		if (!useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cr>not enabled</c> <cy>in your mod settings.</c>");
 		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cg>enabled</c> <cy>in your mod settings, but currently</c> <cr>unavailable</c><cy>.</c>");
+
 		auto alert = FLAlertLayer::create(nullptr, "QiblaFinder", result, "OK", nullptr, 420.f, false, 300.f, .69f);
 		auto mainLayer = alert->m_mainLayer;
 		if (!mainLayer) return;
+
 		auto textArea = mainLayer->getChildByType<TextArea>(0);
 		auto background = mainLayer->getChildByType<CCScale9Sprite>(0);
 		auto mainMenu = mainLayer->getChildByType<CCMenu>(0);
 		auto title = mainLayer->getChildByType<CCLabelBMFont>(0);
 		if (!background || !textArea || !title || !mainMenu) return;
+
+		auto scene = CCScene::get();
 		background->setContentSize({420.f, 300.f});
+
 		auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 80;
 		auto compassOffset = (manager->requestFailed || !useAPI) ? 35 : 15;
+
 		textArea->setPositionY(textArea->getPositionY() + textOffset);
 		title->setPositionY(title->getPositionY() + textOffset);
 		mainMenu->setPositionY(42.4f);
-		auto scene = CCScene::get();
+
 		auto compass = CCSprite::create("compass.png"_spr);
 		compass->setPosition({scene->getContentWidth() / 2.f, (scene->getContentHeight() / 2.f) - compassOffset});
 		compass->setZOrder(title->getZOrder() + 1);
 		compass->setID("compass-sprite"_spr);
 		mainLayer->addChild(compass);
+
 		auto needle = CCSprite::create("needle.png"_spr);
 		needle->setPosition({compass->getPositionX(), compass->getPositionY()});
 		needle->setZOrder(compass->getZOrder() + 1);
 		needle->setID("needle-sprite"_spr);
 		needle->setRotation(bearing);
 		mainLayer->addChild(needle);
+
 		alert->show();
 	}
 
