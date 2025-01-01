@@ -136,8 +136,8 @@ namespace Utils {
 		});
 	}
 
-	void logErrorLocalBearing(const std::string_view error, const std::string& originalOutput) {
-		log::info(error);
+	void logErrorLocalBearing(const std::string& error, const std::string& originalOutput) {
+		log::info("{}", error);
 		Manager::getSharedInstance()->direction = Utils::findBearing();
 		if (originalOutput.empty()) return;
 		if (error == "ALADHAN REQUEST FAILED.") log::info("\n====\n{}\n====", originalOutput);
