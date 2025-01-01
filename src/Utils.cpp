@@ -171,6 +171,8 @@ namespace Utils {
 		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cg>enabled</c> <cy>in your mod settings, but currently</c> <cr>unavailable</c><cy>.</c>");
 
 		auto alert = FLAlertLayer::create(nullptr, "QiblaFinder", result, "OK", nullptr, 420.f, false, 300.f, .69f);
+
+		if (Utils::isModLoaded("timestepyt.deltarune_textboxes")) return alert->show();
 		auto mainLayer = alert->m_mainLayer;
 		if (!mainLayer) return;
 
