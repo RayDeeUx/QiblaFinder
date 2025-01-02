@@ -196,21 +196,22 @@ namespace Utils {
 
 		auto compass = CCSprite::create("compass.png"_spr);
 		compass->setScale(.95f);
-		compass->setPosition({scene->getContentWidth() / 2.f, (scene->getContentHeight() / 2.f) - compassOffset + deltaruneOffset});
+		compass->setPosition(scene->getContentSize() / 2);
+		compass->setPositionY(compass->getPositionY() - compassOffset + deltaruneOffset);
 		compass->setZOrder(title->getZOrder() + 1);
 		compass->setID("compass-sprite"_spr);
 		if (Utils::getBool("compassAnimations")) compass->setOpacity(0);
 		mainLayer->addChild(compass);
 
 		auto needle = CCSprite::create("needle.png"_spr);
-		needle->setPosition({compass->getPositionX(), compass->getPositionY()});
+		needle->setPosition(compass->getPosition());
 		needle->setZOrder(compass->getZOrder() + 1);
 		needle->setID("needle-sprite"_spr);
 		if (Utils::getBool("compassAnimations")) needle->setRotation(0);
 		mainLayer->addChild(needle);
 
 		auto needleCenter = CCSprite::create("needle-center.png"_spr);
-		needleCenter->setPosition({needle->getPositionX(), needle->getPositionY()});
+		needleCenter->setPosition(needle->getPosition());
 		needleCenter->setZOrder(needle->getZOrder() + 1);
 		needleCenter->setID("needle-center-sprite"_spr);
 		if (Utils::getBool("compassAnimations")) needleCenter->setRotation(0);
