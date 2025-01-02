@@ -183,10 +183,10 @@ namespace Utils {
 		auto scene = CCScene::get();
 		background->setContentSize({420.f, 300.f});
 
-		const auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 80;
-		const auto compassOffset = (manager->requestFailed || !useAPI) ? 35 : 15;
+		const auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 82.5;
 		const auto deltarune = Utils::isModLoaded("timestepyt.deltarune_textboxes");
-		const auto deltaruneOffset = !deltarune ? 0 : 40;
+		const auto deltaruneOffset = !deltarune ? 0 : 70;
+		const auto compassOffset = deltarune ? 0 : (manager->requestFailed || !useAPI) ? 35 : 15;
 
 		if (!deltarune) {
 			textArea->setPositionY(textArea->getPositionY() + textOffset);
