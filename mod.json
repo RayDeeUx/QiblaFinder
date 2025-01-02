@@ -72,6 +72,11 @@
 				"big-arrow-step": 10,
 				"slider-step": 1
 			}
+		},
+		"compassAnimations": {
+			"name": "Compass Animations",
+			"type": "bool",
+			"default": true
 		}
 	},
 	"resources": {

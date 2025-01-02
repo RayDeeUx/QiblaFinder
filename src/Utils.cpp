@@ -199,16 +199,24 @@ namespace Utils {
 		compass->setPosition({scene->getContentWidth() / 2.f, (scene->getContentHeight() / 2.f) - compassOffset + deltaruneOffset});
 		compass->setZOrder(title->getZOrder() + 1);
 		compass->setID("compass-sprite"_spr);
+		if (Utils::getBool("compassAnimations")) compass->setOpacity(0);
 		mainLayer->addChild(compass);
 
 		auto needle = CCSprite::create("needle.png"_spr);
 		needle->setPosition({compass->getPositionX(), compass->getPositionY()});
 		needle->setZOrder(compass->getZOrder() + 1);
 		needle->setID("needle-sprite"_spr);
-		needle->setRotation(bearing);
+		if (Utils::getBool("compassAnimations")) needle->setRotation(0);
 		mainLayer->addChild(needle);
 
 		alert->show();
+		if (!Utils::getBool("compassAnimations")) return;
+
+		compass->runAction(CCFadeIn::create(.5f));
+		needle->runAction(CCFadeIn::create(.5f));
+		needle->runAction(CCSequence::create(
+			CCEaseExponentialInOut::create(CCRotateBy::create(1.f, 360 + bearing)), nullptr
+		));
 	}
 
 	int getRandInt(int min, int max) {
