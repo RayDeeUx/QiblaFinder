@@ -214,6 +214,7 @@ namespace Utils {
 		needleCenter->setZOrder(needle->getZOrder() + 1);
 		needleCenter->setID("needle-center-sprite"_spr);
 		if (Utils::getBool("compassAnimations")) needleCenter->setRotation(0);
+		mainLayer->addChild(needleCenter);
 
 		alert->show();
 		if (!Utils::getBool("compassAnimations")) return;
