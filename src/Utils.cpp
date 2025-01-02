@@ -167,8 +167,8 @@ namespace Utils {
 		std::string longitudeDirection = longitude > 0 ? "E" : "W";
 
 		std::string result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from your coordinates <cl>({:.2f}{}, {:.2f}{})</c>.", bearing, std::abs(latitude), latitudeDirection, std::abs(longitude), longitudeDirection);
-		if (!useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cr>not enabled</c> <cy>in your mod settings.</c>");
-		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cg>enabled</c> <cy>in your mod settings, but currently</c> <cr>unavailable</c><cy>.</c>");
+		if (!useAPI) result = result.append("\n<cy>This calculation was done locally, and may be</c> <co>inaccurate</c> <cy>by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cr>not enabled</c> <cy>in your mod settings.</c>");
+		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This calculation was done locally, and may be</c> <co>inaccurate</c> <cy>by roughly 1 degree.</c>\n<cy>AlAdhan API access is currently</c> <cr>unavailable</c><cy>.</c>");
 
 		auto alert = FLAlertLayer::create(nullptr, "QiblaFinder", result, "OK", nullptr, 420.f, false, 300.f, .69f);
 		auto mainLayer = alert->m_mainLayer;
@@ -180,7 +180,7 @@ namespace Utils {
 		auto title = mainLayer->getChildByType<CCLabelBMFont>(0);
 		if (!background || !textArea || !title || !mainMenu) return;
 
-		auto scene = CCScene::get();
+		const auto scene = CCScene::get();
 		background->setContentSize({420.f, 300.f});
 
 		const auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 82.5;
@@ -195,6 +195,7 @@ namespace Utils {
 		}
 
 		auto compass = CCSprite::create("compass.png"_spr);
+		compass->setScale(.95f);
 		compass->setPosition({scene->getContentWidth() / 2.f, (scene->getContentHeight() / 2.f) - compassOffset + deltaruneOffset});
 		compass->setZOrder(title->getZOrder() + 1);
 		compass->setID("compass-sprite"_spr);
