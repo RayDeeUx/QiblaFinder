@@ -171,8 +171,6 @@ namespace Utils {
 		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This calculation was done locally, and may be inaccurate by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cg>enabled</c> <cy>in your mod settings, but currently</c> <cr>unavailable</c><cy>.</c>");
 
 		auto alert = FLAlertLayer::create(nullptr, "QiblaFinder", result, "OK", nullptr, 420.f, false, 300.f, .69f);
-
-		if (Utils::isModLoaded("timestepyt.deltarune_textboxes")) return alert->show();
 		auto mainLayer = alert->m_mainLayer;
 		if (!mainLayer) return;
 
@@ -185,15 +183,19 @@ namespace Utils {
 		auto scene = CCScene::get();
 		background->setContentSize({420.f, 300.f});
 
-		auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 80;
-		auto compassOffset = (manager->requestFailed || !useAPI) ? 35 : 15;
+		const auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 80;
+		const auto compassOffset = (manager->requestFailed || !useAPI) ? 35 : 15;
+		const auto deltarune = Utils::isModLoaded("timestepyt.deltarune_textboxes");
+		const auto deltaruneOffset = !deltarune ? 0 : 40;
 
-		textArea->setPositionY(textArea->getPositionY() + textOffset);
-		title->setPositionY(title->getPositionY() + textOffset);
-		mainMenu->setPositionY(42.4f);
+		if (!deltarune) {
+			textArea->setPositionY(textArea->getPositionY() + textOffset);
+			title->setPositionY(title->getPositionY() + textOffset);
+			mainMenu->setPositionY(42.4f);
+		}
 
 		auto compass = CCSprite::create("compass.png"_spr);
-		compass->setPosition({scene->getContentWidth() / 2.f, (scene->getContentHeight() / 2.f) - compassOffset});
+		compass->setPosition({scene->getContentWidth() / 2.f, (scene->getContentHeight() / 2.f) - compassOffset + deltaruneOffset});
 		compass->setZOrder(title->getZOrder() + 1);
 		compass->setID("compass-sprite"_spr);
 		mainLayer->addChild(compass);
