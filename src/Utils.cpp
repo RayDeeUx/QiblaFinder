@@ -209,10 +209,17 @@ namespace Utils {
 		if (Utils::getBool("compassAnimations")) needle->setRotation(0);
 		mainLayer->addChild(needle);
 
+		auto needleCenter = CCSprite::create("needle-center.png"_spr);
+		needleCenter->setPosition({needle->getPositionX(), needle->getPositionY()});
+		needleCenter->setZOrder(needle->getZOrder() + 1);
+		needleCenter->setID("needle-center-sprite"_spr);
+		if (Utils::getBool("compassAnimations")) needleCenter->setRotation(0);
+
 		alert->show();
 		if (!Utils::getBool("compassAnimations")) return;
 
 		compass->runAction(CCFadeIn::create(.5f));
+		needleCenter->runAction(CCFadeIn::create(.5f));
 		needle->runAction(CCFadeIn::create(.5f));
 		needle->runAction(CCSequence::create(
 			CCEaseExponentialInOut::create(CCRotateBy::create(1.f, 360 + bearing)), nullptr
