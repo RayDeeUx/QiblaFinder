@@ -1,3 +1,4 @@
+#include <Geode/ui/GeodeUI.hpp>
 #include <Geode/utils/web.hpp>
 #include "Manager.hpp"
 #include "Utils.hpp"
@@ -31,7 +32,9 @@ namespace Utils {
 
 	std::string getModVersion(const Mod* mod) { return mod->getVersion().toNonVString(); }
 
-	void addQiblaFinderButton(CCNode *node, CCLayer* layer, CircleBaseColor color, CircleBaseSize size, cocos2d::SEL_MenuHandler callback) {
+	void openModSettings() { geode::openSettingsPopup(Mod::get()); }
+
+	void addQiblaFinderButton(CCNode *node, CCLayer* layer, cocos2d::SEL_MenuHandler callback, CircleBaseColor color, CircleBaseSize size) {
 		if (!Utils::modEnabled() || !node) return;
 		auto btn = CCMenuItemSpriteExtra::create(
 			CircleButtonSprite::create(CCSprite::create("kaaba.png"_spr), color, size),
@@ -214,21 +217,19 @@ namespace Utils {
 		compass->setPositionY(compass->getPositionY() - compassOffset + deltaruneOffset);
 		compass->setZOrder(title->getZOrder() + 1);
 		compass->setID("compass-sprite"_spr);
-		if (Utils::getBool("compassAnimations")) compass->setOpacity(0);
 		mainLayer->addChild(compass);
 
 		auto needle = CCSprite::create("needle.png"_spr);
 		needle->setPosition(compass->getPosition());
 		needle->setZOrder(compass->getZOrder() + 1);
 		needle->setID("needle-sprite"_spr);
-		if (Utils::getBool("compassAnimations")) needle->setRotation(0);
+		needle->setRotation(Utils::getBool("compassAnimations") ? 0 : bearing);
 		mainLayer->addChild(needle);
 
 		auto needleCenter = CCSprite::create("needle-center.png"_spr);
 		needleCenter->setPosition(needle->getPosition());
 		needleCenter->setZOrder(needle->getZOrder() + 1);
 		needleCenter->setID("needle-center-sprite"_spr);
-		if (Utils::getBool("compassAnimations")) needleCenter->setRotation(0);
 		mainLayer->addChild(needleCenter);
 
 		alert->show();
