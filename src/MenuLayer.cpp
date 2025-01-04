@@ -25,14 +25,10 @@ class $modify(MyMenuLayer, MenuLayer) {
 
 		if (!Utils::modEnabled()) return true;
 
-		Utils::addQiblaFinderButton(getChildByIDRecursive("bottom-menu"), this, menu_selector(MyMenuLayer::onQiblaFinder));
+		Utils::addQiblaFinderButton(getChildByIDRecursive("bottom-menu"), this, menu_selector(MyMenuLayer::onQibla));
 
 		return true;
 	}
 
-	void onQiblaFinder(CCObject* sender) {
-		if (!Utils::modEnabled()) return;
-		if (CCKeyboardDispatcher::get()->getShiftKeyPressed()) return Utils::openModSettings();
-		Utils::showBearing();
-	}
+	void onQibla(CCObject* sender) { Utils::handleQibla(); }
 };

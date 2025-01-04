@@ -34,6 +34,12 @@ namespace Utils {
 
 	void openModSettings() { geode::openSettingsPopup(Mod::get()); }
 
+	void handleQibla() {
+		if (!Utils::modEnabled()) return;
+		if (CCKeyboardDispatcher::get()->getShiftKeyPressed()) return Utils::openModSettings();
+		Utils::showBearing();
+	}
+
 	void addQiblaFinderButton(CCNode *node, CCLayer* layer, cocos2d::SEL_MenuHandler callback, CircleBaseColor color, CircleBaseSize size) {
 		if (!Utils::modEnabled() || !node) return;
 		auto btn = CCMenuItemSpriteExtra::create(
