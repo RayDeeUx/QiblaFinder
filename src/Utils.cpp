@@ -75,14 +75,11 @@ namespace Utils {
 
 		bearing = bearing % 360;
 
-		float result = -1.0;
-
-		if (crudeBearing < 0) {
+		float result = bearing;
+		if (crudeBearing < 0.0) {
 			result = bearing - bearingDecimal;
-		} else if (crudeBearing > 0) {
+		} else if (crudeBearing > 0.0) {
 			result = bearing + bearingDecimal;
-		} else {
-			result = bearing;
 		}
 
 		Manager::getSharedInstance()->direction = result;
@@ -191,10 +188,10 @@ namespace Utils {
 		auto mainLayer = alert->m_mainLayer;
 		if (!mainLayer) return;
 
-		auto textArea = mainLayer->getChildByType<TextArea>(0);
-		auto background = mainLayer->getChildByType<CCScale9Sprite>(0);
-		auto mainMenu = mainLayer->getChildByType<CCMenu>(0);
-		auto title = mainLayer->getChildByType<CCLabelBMFont>(0);
+		const auto textArea = mainLayer->getChildByType<TextArea>(0);
+		const auto background = mainLayer->getChildByType<CCScale9Sprite>(0);
+		const auto mainMenu = mainLayer->getChildByType<CCMenu>(0);
+		const auto title = mainLayer->getChildByType<CCLabelBMFont>(0);
 		if (!background || !textArea || !title || !mainMenu) return;
 
 		/*
