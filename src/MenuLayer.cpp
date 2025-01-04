@@ -1,22 +1,10 @@
 #include <Geode/modify/MenuLayer.hpp>
-
 #include "Manager.hpp"
 #include "Utils.hpp"
 
 using namespace geode::prelude;
 
 class $modify(MyMenuLayer, MenuLayer) {
-	void addQiblaFinderButton(CCNode *node) {
-		auto btn = CCMenuItemSpriteExtra::create(
-			CircleButtonSprite::create(CCSprite::create("kaaba.png"_spr)),
-			this,
-			menu_selector(MyMenuLayer::onQiblaFinder)
-		);
-		btn->setID("qibla-finder-button"_spr);
-
-		node->addChild(btn);
-		node->updateLayout();
-	}
 
 	bool init() {
 		if (!MenuLayer::init()) {
@@ -40,7 +28,7 @@ class $modify(MyMenuLayer, MenuLayer) {
 		auto bottomMenu = getChildByIDRecursive("bottom-menu");
 		if (!bottomMenu) return true;
 
-		addQiblaFinderButton(bottomMenu);
+		Utils::addQiblaFinderButton(bottomMenu, this, CircleBaseColor::Green, CircleBaseSize::MediumAlt, menu_selector(MyMenuLayer::onQiblaFinder));
 
 		return true;
 	}

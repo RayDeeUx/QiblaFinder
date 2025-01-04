@@ -22,6 +22,7 @@ namespace Utils {
 	Mod* getMod(const std::string &modID);
 	std::string getModVersion(const Mod* mod);
 
+	void addQiblaFinderButton(CCNode *node, CCLayer* layer, CircleBaseColor color, CircleBaseSize size, cocos2d::SEL_MenuHandler callback);
 	double findBearing(double latitude = KABBA_LATITUDE * PI / 180, double longitude = KABBA_LONGITUDE * PI / 180);
 	void findBearingWebAPI(double userLatitude, double userLongitude);
 	void logErrorLocalBearing(const std::string& error, const std::string& originalOutput = "");

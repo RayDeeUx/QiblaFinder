@@ -30,6 +30,18 @@ namespace Utils {
 
 	std::string getModVersion(const Mod* mod) { return mod->getVersion().toNonVString(); }
 
+	void addQiblaFinderButton(CCNode *node, CCLayer* layer, CircleBaseColor color, CircleBaseSize size, cocos2d::SEL_MenuHandler callback) {
+		auto btn = CCMenuItemSpriteExtra::create(
+			CircleButtonSprite::create(CCSprite::create("kaaba.png"_spr), color, size),
+			layer,
+			callback
+		);
+		btn->setID("qibla-finder-button"_spr);
+
+		node->addChild(btn);
+		node->updateLayout();
+	}
+
 	double findBearing(double latitude, double longitude) {
 		const auto userLatitude = static_cast<float>(Utils::getDouble("userLatitude")) * PI / 180;
 		const auto userLongitude = static_cast<float>(Utils::getDouble("userLongitude")) * PI / 180;
