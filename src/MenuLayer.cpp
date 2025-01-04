@@ -13,9 +13,9 @@ class $modify(MyMenuLayer, MenuLayer) {
 
 		Utils::findBearingWebAPI(Utils::getDouble("userLatitude"), Utils::getDouble("userLongitude"));
 
-		if (!Manager::getSharedInstance()->userAgentBareMinimumAcquired) {
-			auto manager = Manager::getSharedInstance();
-			auto loader = Loader::get();
+		const auto manager = Manager::getSharedInstance();
+		if (!manager->userAgentBareMinimumAcquired) {
+			const auto loader = Loader::get();
 			manager->gameVer = loader->getGameVersion();
 			manager->loaderVer = loader->getVersion().toNonVString();
 			manager->modVer = Mod::get()->getVersion().toNonVString();
