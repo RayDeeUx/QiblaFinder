@@ -1,3 +1,4 @@
+#include <Geode/utils/web.hpp>
 #include "Manager.hpp"
 #include "Utils.hpp"
 #include <cmath>
