@@ -197,7 +197,16 @@ namespace Utils {
 		auto title = mainLayer->getChildByType<CCLabelBMFont>(0);
 		if (!background || !textArea || !title || !mainMenu) return;
 
-		const auto scene = CCScene::get();
+		/*
+			"harcoded sizes and positions bad!!!!"
+			- 420.f width and 300.f height are tried-and-true sizes regardless of device aspect ratio
+			  (any wider and you're a j##k##s, any taller and you're overcompensating for something)
+			- moving main menu to 42.4f is fine as it is relative to the 300.f height earlier (tried-and-true)
+			- everything other "magic number" was derived from extensive testing
+			- all other positioning is relative to pre-established positions from calling the ::create() function
+			TL;DR: "TSIDDAHN!" -Ego Nwodim, 2024 [citation needed]
+		*/
+
 		background->setContentSize({420.f, 300.f});
 
 		const auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 82.5;
@@ -213,7 +222,7 @@ namespace Utils {
 
 		auto compass = CCSprite::create("compass.png"_spr);
 		compass->setScale(.95f);
-		compass->setPosition(scene->getContentSize() / 2);
+		compass->setPosition(CCScene::get()->getContentSize() / 2);
 		compass->setPositionY(compass->getPositionY() - compassOffset + deltaruneOffset);
 		compass->setZOrder(title->getZOrder() + 1);
 		compass->setID("compass-sprite"_spr);
