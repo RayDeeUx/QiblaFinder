@@ -25,10 +25,7 @@ class $modify(MyMenuLayer, MenuLayer) {
 
 		if (!Utils::modEnabled()) return true;
 
-		auto bottomMenu = getChildByIDRecursive("bottom-menu");
-		if (!bottomMenu) return true;
-
-		Utils::addQiblaFinderButton(bottomMenu, this, CircleBaseColor::Green, CircleBaseSize::MediumAlt, menu_selector(MyMenuLayer::onQiblaFinder));
+		Utils::addQiblaFinderButton(getChildByIDRecursive("bottom-menu"), this, CircleBaseColor::Green, CircleBaseSize::MediumAlt, menu_selector(MyMenuLayer::onQiblaFinder));
 
 		return true;
 	}

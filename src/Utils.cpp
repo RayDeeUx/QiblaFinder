@@ -31,13 +31,14 @@ namespace Utils {
 	std::string getModVersion(const Mod* mod) { return mod->getVersion().toNonVString(); }
 
 	void addQiblaFinderButton(CCNode *node, CCLayer* layer, CircleBaseColor color, CircleBaseSize size, cocos2d::SEL_MenuHandler callback) {
+		if (!Utils::modEnabled() || !node) return;
 		auto btn = CCMenuItemSpriteExtra::create(
 			CircleButtonSprite::create(CCSprite::create("kaaba.png"_spr), color, size),
 			layer,
 			callback
 		);
-		btn->setID("qibla-finder-button"_spr);
 
+		btn->setID("qibla-finder-button"_spr);
 		node->addChild(btn);
 		node->updateLayout();
 	}
