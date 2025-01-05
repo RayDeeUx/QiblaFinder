@@ -11,8 +11,6 @@ class $modify(MyMenuLayer, MenuLayer) {
 			return false;
 		}
 
-		Utils::findBearingWebAPI(Utils::getDouble("userLatitude"), Utils::getDouble("userLongitude"));
-
 		const auto manager = Manager::getSharedInstance();
 		if (!manager->userAgentBareMinimumAcquired) {
 			const auto loader = Loader::get();
@@ -22,6 +20,8 @@ class $modify(MyMenuLayer, MenuLayer) {
 			manager->platformName = GEODE_PLATFORM_NAME;
 			manager->userAgentBareMinimumAcquired = true;
 		}
+
+		Utils::findBearingWebAPI(Utils::getDouble("userLatitude"), Utils::getDouble("userLongitude"));
 
 		if (!Utils::modEnabled()) return true;
 
