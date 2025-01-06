@@ -47,7 +47,6 @@ namespace Utils {
 			layer,
 			callback
 		);
-
 		btn->setID("qibla-finder-button"_spr);
 		node->addChild(btn);
 		node->updateLayout();
