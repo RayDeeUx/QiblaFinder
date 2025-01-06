@@ -6,7 +6,9 @@ Set your latitude and longitude coordinates in your mod settings, and let QiblaF
 
 For the privacy-conscious, feel free to use [this web page](https://en.wikipedia.org/wiki/Lists_of_cities_by_country) and find the location closest to you to set your coordinates.
 
-This mod makes use of the [AlAdhan API](https://github.com/islamic-network/api.aladhan.com) to calculate the direction you need to face towards Mecca. Alternatively, QiblaFinder can do the calculations itself (with).
+This mod makes use of the [AlAdhan API](https://github.com/islamic-network/api.aladhan.com) to calculate the direction you need to face towards Mecca. Alternatively, QiblaFinder can do the calculations itself (with slight inaccuracies by 1 degree).
+
+<cy>When displaying results, QiblaFinder always assumes you're facing north, so make sure to follow along. This is because Geometry Dash was not designed to access your device's gyroscope/geolocation abilities.</c>
 
 ## Heads up! (Privacy Policy)
 
