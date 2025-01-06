@@ -10,9 +10,11 @@ This mod makes use of the [AlAdhan API](https://github.com/islamic-network/api.a
 
 <cy>When displaying results, QiblaFinder always assumes you're facing north, so make sure to follow along. This is because Geometry Dash was not designed to access your device's gyroscope/geolocation abilities.</c>
 
+<cy>By default, QiblaFinder's coordinates settings are</c> <cl>0.00 latitude</c> <cy>and</c> <cl>0.00 longtidude</c><cy>.</c> <cp>Please change these settings accordingly.</c>
+
 ## Heads up! (Privacy Policy)
 
-QiblaFinder stores your latitude and longitude coordinates in its own mod settings. <co>Other Geode mods (including those unavailable on the Geode index) may access this information.</c>
+QiblaFinder stores your latitude and longitude coordinates in its own mod settings. By default, these settings are <cl>0.00 latitude</c> and <cl>0.00 longtidude</c>. <co>Other Geode mods (including those unavailable on the Geode index) may access this information.</c>
 
 <cy>If you would not like other Geode mods to use/misuse/abuse this information, please visit [Wikipedia's list of cities by country](https://en.wikipedia.org/wiki/Lists_of_cities_by_country) or [the Wikimap](https://wikimap.toolforge.org) and find the location closest to you to set your coordinates.</c>
 
