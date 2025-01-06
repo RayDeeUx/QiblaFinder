@@ -22,7 +22,7 @@ namespace Utils {
 
 	void openModSettings();
 	void handleQibla();
-	void addQiblaFinderButton(CCNode *node, CCLayer* layer, cocos2d::SEL_MenuHandler callback, CircleBaseColor color = CircleBaseColor::Green, CircleBaseSize size = CircleBaseSize::MediumAlt);
+	void addQiblaFinderButton(CCNode *node, CCLayer* layer, cocos2d::SEL_MenuHandler callback, CircleBaseColor color = CircleBaseColor::Green, CircleBaseSize size = CircleBaseSize::MediumAlt, float scale = 1.0f);
 
 	double findBearing(double latitude = KABBA_LATITUDE * PI / 180, double longitude = KABBA_LONGITUDE * PI / 180);
 	void findBearingWebAPI(double userLatitude, double userLongitude);

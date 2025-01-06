@@ -62,7 +62,7 @@ class $modify(MyCreatorLayer, CreatorLayer) {
 class $modify(MyEditorPauseLayer, EditorPauseLayer) {
 	bool init(LevelEditorLayer* lel) {
 		if (!EditorPauseLayer::init(lel)) return false;
-		Utils::addQiblaFinderButton(getChildByIDRecursive("settings-menu"), this, menu_selector(MyEditorPauseLayer::onQibla), CircleBaseColor::Green, CircleBaseSize::Small);
+		Utils::addQiblaFinderButton(getChildByIDRecursive("settings-menu"), this, menu_selector(MyEditorPauseLayer::onQibla), CircleBaseColor::Green, CircleBaseSize::Small, 0.85f);
 		return true;
 	}
 	void onQibla(CCObject* sender) { Utils::handleQibla(); }

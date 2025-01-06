@@ -40,7 +40,7 @@ namespace Utils {
 		Utils::showBearing();
 	}
 
-	void addQiblaFinderButton(CCNode *node, CCLayer* layer, cocos2d::SEL_MenuHandler callback, CircleBaseColor color, CircleBaseSize size) {
+	void addQiblaFinderButton(CCNode *node, CCLayer* layer, cocos2d::SEL_MenuHandler callback, CircleBaseColor color, CircleBaseSize size, float scale) {
 		if (!Utils::modEnabled() || !node) return;
 		auto btn = CCMenuItemSpriteExtra::create(
 			CircleButtonSprite::create(CCSprite::create("kaaba.png"_spr), color, size),
@@ -48,6 +48,7 @@ namespace Utils {
 			callback
 		);
 		btn->setID("qibla-finder-button"_spr);
+		btn->setScale(scale);
 		node->addChild(btn);
 		node->updateLayout();
 	}
