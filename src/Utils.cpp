@@ -186,7 +186,9 @@ namespace Utils {
 		double longitude = Utils::getDouble("userLongitude");
 		std::string longitudeDirection = longitude > 0 ? "E" : "W";
 
-		std::string result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from your coordinates <cl>({:.2f}{}, {:.2f}{})</c>.", bearing, std::abs(latitude), latitudeDirection, std::abs(longitude), longitudeDirection);
+		std::string result;
+		if (!Utils::getBool("hideCoordinates")) result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from the coordinates <cl>({:.2f}{}, {:.2f}{})</c>.", bearing, std::abs(latitude), latitudeDirection, std::abs(longitude), longitudeDirection);
+		else result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from the coordinates in your mod settings.", bearing);
 		if (!useAPI) result = result.append("\n<cy>This calculation was done locally, and may be</c> <co>inaccurate</c> <cy>by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cr>not enabled</c> <cy>in your mod settings.</c>");
 		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This calculation was done locally, and may be</c> <co>inaccurate</c> <cy>by roughly 1 degree.</c>\n<cy>AlAdhan API access is currently</c> <cr>unavailable</c><cy>.</c>");
 

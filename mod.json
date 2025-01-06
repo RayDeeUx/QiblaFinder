@@ -77,6 +77,11 @@
 			"name": "Compass Animations",
 			"type": "bool",
 			"default": true
+		},
+		"hideCoordinates": {
+			"name": "Hide Coordinates in Popup",
+			"type": "bool",
+			"default": true
 		}
 	},
 	"resources": {
