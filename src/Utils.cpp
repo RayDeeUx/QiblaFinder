@@ -1,5 +1,6 @@
 #include <Geode/ui/GeodeUI.hpp>
 #include <Geode/utils/web.hpp>
+#include "QiblaAlert.hpp"
 #include "Manager.hpp"
 #include "Utils.hpp"
 #include <cmath>
@@ -187,12 +188,12 @@ namespace Utils {
 		std::string longitudeDirection = longitude > 0 ? "E" : "W";
 
 		std::string result;
-		if (!Utils::getBool("hideCoordinates")) result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from the coordinates <cl>({:.2f}{}, {:.2f}{})</c>.", bearing, std::abs(latitude), latitudeDirection, std::abs(longitude), longitudeDirection);
+		if (!Utils::getBool("hideCoordinates")) result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from <cl>({:.2f}{}, {:.2f}{})</c>.", bearing, std::abs(latitude), latitudeDirection, std::abs(longitude), longitudeDirection);
 		else result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from the coordinates in your mod settings.", bearing);
-		if (!useAPI) result = result.append("\n<cy>This calculation was done locally, and may be</c> <co>inaccurate</c> <cy>by roughly 1 degree.</c>\n<cy>AlAdhan API access is</c> <cr>not enabled</c> <cy>in your mod settings.</c>");
-		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This calculation was done locally, and may be</c> <co>inaccurate</c> <cy>by roughly 1 degree.</c>\n<cy>AlAdhan API access is currently</c> <cr>unavailable</c><cy>.</c>");
+		if (!useAPI) result = result.append("\n<cy>This was a local calculation, and may be</c> <co>inaccurate</c> <cy>by ~1 degree.</c>\n<cy>AlAdhan is</c> <cr>not enabled</c> <cy>in the settings.</c>");
+		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This was a local calculation, and may be</c> <co>inaccurate</c> <cy>by ~1 degree.</c>\n<cy>AlAdhan is currently</c> <cr>unavailable</c><cy>.</c>");
 
-		auto alert = FLAlertLayer::create(nullptr, "QiblaFinder", result, "OK", nullptr, 420.f, false, 300.f, .69f);
+		auto alert = QiblaAlert::create("QiblaFinder", result, "OK");
 		auto mainLayer = alert->m_mainLayer;
 		if (!mainLayer) return;
 

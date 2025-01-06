@@ -16,7 +16,8 @@ add_library(${PROJECT_NAME} SHARED
 
         src/main.cpp
         src/MenuLayer.cpp
-        src/FLAlertLayer.cpp
+        src/QiblaAlert.cpp
+        src/QiblaAlert.hpp
     # Add any extra C++ source files here
 )
 
