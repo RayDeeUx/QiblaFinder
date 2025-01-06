@@ -1,14 +1,10 @@
 #include <Geode/modify/FLAlertLayer.hpp>
-#include "Utils.hpp"
-
-#define PREFERRED_HOOK_PRIO (-2133456789)
 
 using namespace geode::prelude;
 
 class $modify(MyFLAlertLayer, FLAlertLayer) {
-	static void onModify(auto & self)
-	{
-		(void) self.setHookPriority("FLAlertLayer::init", PREFERRED_HOOK_PRIO);
+	static void onModify(auto & self) {
+		(void) self.setHookPriority("FLAlertLayer::init", -3999);
 	}
 	bool init(FLAlertLayerProtocol* delegate, char const* title, gd::string desc, char const* btn1, char const* btn2, float width, bool scroll, float height, float textScale) {
 		const std::string& titleAsString = title;
