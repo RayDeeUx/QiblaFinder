@@ -1,9 +1,10 @@
 {
-	"geode": "4.0.1",
+	"geode": "4.3.1",
 	"gd": {
 		"win": "2.2074",
 		"mac": "2.2074",
-		"android": "2.2074"
+		"android": "2.2074",
+		"ios": "2.2074"
 	},
 	"id": "raydeeux.qiblafinder",
 	"name": "QiblaFinder",
@@ -43,9 +44,9 @@
 			"name": "Your Latitude",
 			"description": "Insert your latitude (North/South) coordinates here. Negative latitudes are South, positive latitudes are North.",
 			"type": "float",
-			"default": 0.00,
-			"min": -90.00,
-			"max": 90.00,
+			"default": 0,
+			"min": -90,
+			"max": 90,
 			"control": {
 				"input": true,
 				"slider": true,
@@ -60,9 +61,9 @@
 			"name": "Your Longitude",
 			"description": "Insert your longitude (East/West) coordinates here. Negative longitudes are West, positive longitudes are East.",
 			"type": "float",
-			"default": 0.00,
-			"min": -180.00,
-			"max": 180.00,
+			"default": 0,
+			"min": -180,
+			"max": 180,
 			"control": {
 				"input": true,
 				"slider": true,

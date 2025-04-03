@@ -1,4 +1,4 @@
-name: Build Geode Mod
+name: RelWithDebInfo
 
 on:
   workflow_dispatch:
@@ -17,6 +17,10 @@ jobs:
 
         - name: macOS
           os: macos-latest
+
+        - name: iOS
+          os: macos-latest
+          target: iOS
 
         - name: Android32
           os: ubuntu-latest
@@ -37,8 +41,12 @@ jobs:
         with:
           build-config: RelWithDebInfo
           export-pdb: true
+          # bindings: RayDeeUx/bindings
+          # bindings-ref: "foobar"
           combine: true
           target: ${{ matrix.config.target }}
+          cli: nightly # remove once iOS finishes
+          sdk: nightly # remove once iOS finishes
 
   package:
     name: Package builds
@@ -48,6 +56,8 @@ jobs:
     steps:
       - uses: geode-sdk/build-geode-mod/combine@main
         id: build
+        with:
+          cli: nightly # remove once iOS finishes
 
       - uses: actions/upload-artifact@v4
         with:
