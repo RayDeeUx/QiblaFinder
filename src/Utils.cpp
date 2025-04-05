@@ -252,15 +252,14 @@ namespace Utils {
 		if (deltarune) {
 			auto currentScene = CCDirector::get()->getRunningScene();
 			auto deltaruneLayer = static_cast<FLAlertLayer*>(currentScene->getChildByID("FLAlertLayer"));
-			alert->m_alertProtocol = deltaruneLayer->m_alertProtocol;
 			alert->setVisible(false);
 			deltaruneLayer->setTouchPriority(alert->getTouchPriority() - 1);
-
+			
 			auto imageNode = deltaruneLayer->m_mainLayer->getChildByID("timestepyt.deltarune_textboxes/image-node");
 			if (imageNode) {
 				auto characterSprite = imageNode->getChildByType<CCSprite>(0);
 				auto pos = characterSprite->getPosition();
-
+				
 				compass->setPosition(pos);
 				needle->setPosition(pos);
 				needleCenter->setPosition(pos);
@@ -270,8 +269,17 @@ namespace Utils {
 				imageNode->addChild(compass);
 				imageNode->addChild(needle);
 				imageNode->addChild(needleCenter);
-
+				
 				characterSprite->removeFromParentAndCleanup(true);
+			}
+			auto clippingNode = alert->m_mainLayer->getChildByID("timestepyt.deltarune_textboxes/content-text-area");
+			CCArrayExt<TextArea*> textAreas = clippingNode->getChildren();
+			for (auto textArea : textAreas) {
+				auto mlbmf = textArea->getChildByType<MultilineBitmapFont>(0);
+				CCArrayExt<CCLabelBMFont*> labels = mlbmf->getChildren();
+				for (auto label : labels) {
+					label->setString(" ");
+				}
 			}
 		}
 
