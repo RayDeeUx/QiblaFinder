@@ -248,6 +248,33 @@ namespace Utils {
 		mainLayer->addChild(needleCenter);
 
 		alert->show();
+
+		if (deltarune) {
+			auto currentScene = CCDirector::get()->getRunningScene();
+			auto deltaruneLayer = static_cast<FLAlertLayer*>(currentScene->getChildByID("FLAlertLayer"));
+			alert->m_alertProtocol = deltaruneLayer->m_alertProtocol;
+			alert->setVisible(false);
+			deltaruneLayer->setTouchPriority(alert->getTouchPriority() - 1);
+
+			auto imageNode = deltaruneLayer->m_mainLayer->getChildByID("timestepyt.deltarune_textboxes/image-node");
+			if (imageNode) {
+				auto characterSprite = imageNode->getChildByType<CCSprite>(0);
+				auto pos = characterSprite->getPosition();
+
+				compass->setPosition(pos);
+				needle->setPosition(pos);
+				needleCenter->setPosition(pos);
+				compass->setScale(.875f);
+				needle->setScale(.875f);
+				needleCenter->setScale(.875f);
+				imageNode->addChild(compass);
+				imageNode->addChild(needle);
+				imageNode->addChild(needleCenter);
+
+				characterSprite->removeFromParentAndCleanup(true);
+			}
+		}
+
 		if (!Utils::getBool("compassAnimations")) return;
 
 		compass->runAction(CCFadeIn::create(.5f));
