@@ -3,7 +3,7 @@
 using namespace geode::prelude;
 
 QiblaAlert* QiblaAlert::create(char const* title, const std::string& desc, char const* btn) {
-	auto *ret = new QiblaAlert();
+	auto* ret = new QiblaAlert();
 	if (ret && ret->init(title, desc, btn)) {
 		ret->autorelease();
 		return ret;
@@ -17,7 +17,7 @@ bool QiblaAlert::init(char const* title, const std::string& desc, char const* bt
 
 	if (Loader::get()->isModLoaded("timestepyt.deltarune_textboxes")) {
 		auto object = DialogObject::create(title, desc, 20, 1.f, true, ccc3(255, 255, 255));
-		auto layer = DialogLayer::create(object, 1);
+		auto layer = DialogLayer::createDialogLayer(object, nullptr, 1);
 		layer->m_delegate = this;
 	}
 
