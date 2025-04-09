@@ -10,7 +10,7 @@
 	"name": "QiblaFinder",
 	"version": "v1.0.1",
 	"developer": "RayDeeUx",
-	"description": "Find the Kabba/Qibla while playing Geometry Dash!",
+	"description": "Find the Kaaba/Qibla while playing Geometry Dash!",
 	"repository": "https://github.com/RayDeeUx/QiblaFinder",
 	"settings": {
 		"privacyPolicyWaiverOfLiability": {
@@ -36,7 +36,7 @@
 		},
 		"useAPI": {
 			"name": "Use AlAdhan API",
-			"description": "Use the AlAdhan API for finding the Kabba/Qibla, instead of performing local calculations.\n\n<cy>Local calculations may be <co>inaccurate by ~1 degree</c><cy>.</c>",
+			"description": "Use the AlAdhan API for finding the Kaaba/Qibla, instead of performing local calculations.\n\n<cy>Local calculations may be <co>inaccurate by ~1 degree</c><cy>.</c>",
 			"type": "bool",
 			"default": true
 		},

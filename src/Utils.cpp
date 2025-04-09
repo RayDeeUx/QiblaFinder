@@ -188,8 +188,8 @@ namespace Utils {
 		std::string longitudeDirection = longitude > 0 ? "E" : "W";
 
 		std::string result;
-		if (!Utils::getBool("hideCoordinates")) result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from <cl>({:.2f}{}, {:.2f}{})</c>.", bearing, std::abs(latitude), latitudeDirection, std::abs(longitude), longitudeDirection);
-		else result = fmt::format("The absolute bearing of The Kabba is <cj>{:.2f} degrees</c> from the coordinates in your mod settings.", bearing);
+		if (!Utils::getBool("hideCoordinates")) result = fmt::format("The absolute bearing of The Kaaba is <cj>{:.2f} degrees</c> from <cl>({:.2f}{}, {:.2f}{})</c>.", bearing, std::abs(latitude), latitudeDirection, std::abs(longitude), longitudeDirection);
+		else result = fmt::format("The absolute bearing of The Kaaba is <cj>{:.2f} degrees</c> from the coordinates in your mod settings.", bearing);
 		if (!useAPI) result = result.append("\n<cy>This was a local calculation, and may be</c> <co>inaccurate</c> <cy>by ~1 degree.</c>\n<cy>AlAdhan is</c> <cr>not enabled</c> <cy>in the settings.</c>");
 		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This was a local calculation, and may be</c> <co>inaccurate</c> <cy>by ~1 degree.</c>\n<cy>AlAdhan is currently</c> <cr>unavailable</c><cy>.</c>");
 
