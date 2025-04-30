@@ -1,8 +1,8 @@
 #pragma once
 
 #define PI 3.14159265
-#define KABBA_LATITUDE 21.4225046
-#define KABBA_LONGITUDE 39.8261148
+#define KAABA_LATITUDE 21.4225046
+#define KAABA_LONGITUDE 39.8261148
 
 using namespace geode::prelude;
 
@@ -24,7 +24,7 @@ namespace Utils {
 	void handleQibla();
 	void addQiblaFinderButton(CCNode *node, CCLayer* layer, cocos2d::SEL_MenuHandler callback, CircleBaseColor color = CircleBaseColor::Green, CircleBaseSize size = CircleBaseSize::MediumAlt, float scale = 1.0f);
 
-	double findBearing(double latitude = KABBA_LATITUDE * PI / 180, double longitude = KABBA_LONGITUDE * PI / 180);
+	double findBearing(double latitude = KAABA_LATITUDE * PI / 180, double longitude = KAABA_LONGITUDE * PI / 180);
 	void findBearingWebAPI(double userLatitude, double userLongitude);
 	void logErrorLocalBearing(const std::string& error, const std::string& originalOutput = "");
 	void showBearing();
