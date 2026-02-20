@@ -1,5 +1,7 @@
 #pragma once
 
+#include <Geode/loader/Event.hpp>
+
 // Manager.hpp structure by acaruso
 // reused with explicit permission and strong encouragement
 
@@ -20,6 +22,8 @@ public:
 	std::string loaderVer = "";
 	std::string modVer = "";
 	std::string platformName = "";
+
+	async::TaskHolder<web::WebResponse> dummyListener;
 
 	static Manager* getSharedInstance() {
 		if (!instance) {

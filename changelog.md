@@ -1,4 +1,6 @@
 # QiblaFinder Changelog
+## v1.0.3
+- Port to GD 2.2081.
 ## v1.0.2
 - Experimental iOS support.
 - Fix several incredibly regrettable typos.

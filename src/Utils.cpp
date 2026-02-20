@@ -128,6 +128,7 @@ namespace Utils {
 
 		std::string formattedURL = fmt::format("https://api.aladhan.com/v1/qibla/{}/{}", userLatitude, userLongitude);
 
+		/*
 		req.get(formattedURL).listen([] (web::WebResponse* res) {
 			auto manager = Manager::getSharedInstance();
 			manager->requestFailed = true;
@@ -162,6 +163,42 @@ namespace Utils {
 		}, []() {
 			Utils::logErrorLocalBearing("web request cancelled.");
 		});
+		*/
+
+		Manager::getSharedInstance()->dummyListener.spawn(
+			req.get(formattedURL),
+			[] (web::WebResponse res) {
+				auto manager = Manager::getSharedInstance();
+				manager->requestFailed = true;
+
+				if (!res.ok() || res.code() != 200) return Utils::logErrorLocalBearing("ALADHAN REQUEST FAILED.", fmt::format("res.code(): {}", res.code()));
+				log::info("success?");
+
+				auto resStr = res.string();
+				if (resStr.isErr()) return Utils::logErrorLocalBearing("tried treating web response as string and errored.");
+
+				std::string str = resStr.unwrap();
+				if (str.empty()) return Utils::logErrorLocalBearing("tried parsing web response and got empty string instead.");
+
+				auto parsedJson = matjson::parse(str);
+				if (parsedJson.isErr()) return Utils::logErrorLocalBearing("tried treating web response as JSON and errored.");
+
+				auto json = parsedJson.unwrap();
+				if (!json.contains("code") || json["code"].asInt().unwrapOr(-1) != 200) return Utils::logErrorLocalBearing("json is valid, however HTTP code 200 was not found:", str);
+				if (!json.contains("data")) return Utils::logErrorLocalBearing("json is valid, however there is no \"data\" key:", str);
+
+				auto dataConfirmed = json["data"];
+				if (!dataConfirmed.contains("direction")) return Utils::logErrorLocalBearing("json is valid and \"data\" key exists, however there is no \"direction\" key:", str);
+
+				log::info("json is valid, \"data\" key exists, and \"direction\" key exists:\n====\n{}\n====", str);
+
+				auto unwrappedDirection = dataConfirmed["direction"].asDouble();
+				if (unwrappedDirection.isErr()) return Utils::logErrorLocalBearing("however the \"direction\" key could not be parsed into a double");
+
+				manager->direction = unwrappedDirection.unwrap();
+				manager->requestFailed = false;
+			}
+		);
 	}
 
 	void logErrorLocalBearing(const std::string& error, const std::string& originalOutput) {
