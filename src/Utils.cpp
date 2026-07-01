@@ -1,3 +1,4 @@
+#include <Geode/loader/Dispatch.hpp>
 #include <Geode/ui/GeodeUI.hpp>
 #include <Geode/utils/web.hpp>
 #include "QiblaAlert.hpp"
@@ -230,6 +231,31 @@ namespace Utils {
 		if (!useAPI) result = result.append("\n<cy>This was a local calculation, and may be</c> <co>inaccurate</c> <cy>by ~1 degree.</c>\n<cy>AlAdhan is</c> <cr>not enabled</c> <cy>in the settings.</c>");
 		else if (manager->requestFailed && useAPI) result = result.append("\n<cy>This was a local calculation, and may be</c> <co>inaccurate</c> <cy>by ~1 degree.</c>\n<cy>AlAdhan is currently</c> <cr>unavailable</c><cy>.</c>");
 
+		auto compass = CCSprite::create("compass.png"_spr);
+		compass->setScale(.95f);
+		compass->setPosition(CCScene::get()->getContentSize() / 2);
+		compass->setPositionY(compass->getPositionY() - compassOffset);
+		compass->setZOrder(title->getZOrder() + 1);
+		compass->setID("compass-sprite"_spr);
+		mainLayer->addChild(compass);
+
+		auto needle = CCSprite::create("needle.png"_spr);
+		needle->setZOrder(compass->getZOrder() + 1);
+		needle->setID("needle-sprite"_spr);
+		needle->setRotation(Utils::getBool("compassAnimations") ? 0 : bearing);
+		compass->addChildAtPosition(needle, Anchor::Center);
+
+		auto needleCenter = CCSprite::create("needle-center.png"_spr);
+		needleCenter->setZOrder(needle->getZOrder() + 1);
+		needleCenter->setID("needle-center-sprite"_spr);
+		compass->addChildAtPosition(needleCenter, Anchor::Center);
+
+		if (Utils::isModLoaded("timestepyt.deltarune_textboxes")) {
+			geode::Dispatch<CCNode*, std::string const&, std::string const&> event("timestepyt.deltarune_textboxes/create-dialog-box");
+			event.send(compass, "QiblaFinder", result);
+			return;
+		}
+
 		auto alert = QiblaAlert::create("QiblaFinder", result, "OK");
 		auto mainLayer = alert->m_mainLayer;
 		if (!mainLayer) return;
@@ -253,58 +279,13 @@ namespace Utils {
 		background->setContentSize({420.f, 300.f});
 
 		const auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 82.5;
-		const auto deltarune = Utils::isModLoaded("timestepyt.deltarune_textboxes");
-		const auto deltaruneOffset = !deltarune ? 0 : 70;
-		const auto compassOffset = deltarune ? 0 : (manager->requestFailed || !useAPI) ? 35 : 15;
+		const auto compassOffset = 15;
 
-		if (!deltarune) {
-			textArea->setPositionY(textArea->getPositionY() + textOffset);
-			title->setPositionY(title->getPositionY() + textOffset);
-			mainMenu->setPositionY(42.4f);
-		}
-
-		auto compass = CCSprite::create("compass.png"_spr);
-		compass->setScale(.95f);
-		compass->setPosition(CCScene::get()->getContentSize() / 2);
-		compass->setPositionY(compass->getPositionY() - compassOffset + deltaruneOffset);
-		compass->setZOrder(title->getZOrder() + 1);
-		compass->setID("compass-sprite"_spr);
-		if (!deltarune) mainLayer->addChild(compass);
-
-		auto needle = CCSprite::create("needle.png"_spr);
-		needle->setZOrder(compass->getZOrder() + 1);
-		needle->setID("needle-sprite"_spr);
-		needle->setRotation(Utils::getBool("compassAnimations") ? 0 : bearing);
-		compass->addChildAtPosition(needle, Anchor::Center);
-
-		auto needleCenter = CCSprite::create("needle-center.png"_spr);
-		needleCenter->setZOrder(needle->getZOrder() + 1);
-		needleCenter->setID("needle-center-sprite"_spr);
-		compass->addChildAtPosition(needleCenter, Anchor::Center);
+		textArea->setPositionY(textArea->getPositionY() + textOffset);
+		title->setPositionY(title->getPositionY() + textOffset);
+		mainMenu->setPositionY(42.4f);
 
 		alert->show();
-
-		if (deltarune) {
-			auto currentScene = CCDirector::get()->getRunningScene();
-			auto deltaruneLayer = static_cast<FLAlertLayer*>(currentScene->getChildByID("FLAlertLayer"));
-			alert->setVisible(false);
-			deltaruneLayer->setTouchPriority(alert->getTouchPriority() - 1);
-			
-			geode::Dispatch<CCNode*, std::string const&, std::string const&> event("timestepyt.deltarune_textboxes/create-dialog-box");
-			event.send(compass, title, text);
-
-			auto clippingNode = alert->m_mainLayer->getChildByID("timestepyt.deltarune_textboxes/content-text-area");
-			if (clippingNode) {
-				CCArrayExt<TextArea*> textAreas = clippingNode->getChildren();
-				for (auto textArea : textAreas) {
-					auto mlbmf = textArea->getChildByType<MultilineBitmapFont>(0);
-					CCArrayExt<CCLabelBMFont*> labels = mlbmf->getChildren();
-					for (auto label : labels) {
-						label->setString(" ");
-					}
-				}
-			}
-		}
 
 		if (!Utils::getBool("compassAnimations")) return;
 
