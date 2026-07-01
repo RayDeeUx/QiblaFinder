@@ -234,19 +234,15 @@ namespace Utils {
 		auto compass = CCSprite::create("compass.png"_spr);
 		compass->setScale(.95f);
 		compass->setPosition(CCScene::get()->getContentSize() / 2);
-		compass->setPositionY(compass->getPositionY() - compassOffset);
-		compass->setZOrder(title->getZOrder() + 1);
+		compass->setPositionY(compass->getPositionY() - 15);
 		compass->setID("compass-sprite"_spr);
-		mainLayer->addChild(compass);
 
 		auto needle = CCSprite::create("needle.png"_spr);
-		needle->setZOrder(compass->getZOrder() + 1);
 		needle->setID("needle-sprite"_spr);
 		needle->setRotation(Utils::getBool("compassAnimations") ? 0 : bearing);
 		compass->addChildAtPosition(needle, Anchor::Center);
 
 		auto needleCenter = CCSprite::create("needle-center.png"_spr);
-		needleCenter->setZOrder(needle->getZOrder() + 1);
 		needleCenter->setID("needle-center-sprite"_spr);
 		compass->addChildAtPosition(needleCenter, Anchor::Center);
 
@@ -276,10 +272,13 @@ namespace Utils {
 			TL;DR: "TSIDDAHN!" -Ego Nwodim, 2024 [citation needed]
 		*/
 
+		compass->setZOrder(title->getZOrder() + 1);
+		needle->setZOrder(compass->getZOrder() + 1);
+		needleCenter->setZOrder(needle->getZOrder() + 1);
 		background->setContentSize({420.f, 300.f});
+		mainLayer->addChild(compass);
 
 		const auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 82.5;
-		const auto compassOffset = 15;
 
 		textArea->setPositionY(textArea->getPositionY() + textOffset);
 		title->setPositionY(title->getPositionY() + textOffset);
