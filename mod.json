@@ -1,5 +1,5 @@
 {
-	"geode": "5.0.0-beta.3",
+	"geode": "5.7.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -92,6 +92,9 @@
 	},
 	"dependencies": {
 		"geode.node-ids": ">=1.22.0"
+	},
+	"incompatibilities": {
+		"timestepyt.deltarune_textboxes": "<=1.6.0"
 	},
 	"issues": {
 		"url": "https://discord.com/channels/911701438269386882/1205523212444639292",

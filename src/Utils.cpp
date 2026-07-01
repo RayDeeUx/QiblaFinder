@@ -272,17 +272,15 @@ namespace Utils {
 		mainLayer->addChild(compass);
 
 		auto needle = CCSprite::create("needle.png"_spr);
-		needle->setPosition(compass->getPosition());
 		needle->setZOrder(compass->getZOrder() + 1);
 		needle->setID("needle-sprite"_spr);
 		needle->setRotation(Utils::getBool("compassAnimations") ? 0 : bearing);
-		mainLayer->addChild(needle);
+		compass->addChildAtPosition(needle, Anchor::Center);
 
 		auto needleCenter = CCSprite::create("needle-center.png"_spr);
-		needleCenter->setPosition(needle->getPosition());
 		needleCenter->setZOrder(needle->getZOrder() + 1);
 		needleCenter->setID("needle-center-sprite"_spr);
-		mainLayer->addChild(needleCenter);
+		compass->addChildAtPosition(needleCenter, Anchor::Center);
 
 		alert->show();
 
@@ -292,30 +290,18 @@ namespace Utils {
 			alert->setVisible(false);
 			deltaruneLayer->setTouchPriority(alert->getTouchPriority() - 1);
 			
-			auto imageNode = deltaruneLayer->m_mainLayer->getChildByID("timestepyt.deltarune_textboxes/image-node");
-			if (imageNode) {
-				auto characterSprite = imageNode->getChildByType<CCSprite>(0);
-				auto pos = characterSprite->getPosition();
-				
-				compass->setPosition(pos);
-				needle->setPosition(pos);
-				needleCenter->setPosition(pos);
-				compass->setScale(.875f);
-				needle->setScale(.875f);
-				needleCenter->setScale(.875f);
-				imageNode->addChild(compass);
-				imageNode->addChild(needle);
-				imageNode->addChild(needleCenter);
-				
-				characterSprite->removeFromParentAndCleanup(true);
-			}
+			geode::Dispatch<CCNode*, std::string const&, std::string const&> event("timestepyt.deltarune_textboxes/create-dialog-box");
+			event.send(compass, title, text);
+
 			auto clippingNode = alert->m_mainLayer->getChildByID("timestepyt.deltarune_textboxes/content-text-area");
-			CCArrayExt<TextArea*> textAreas = clippingNode->getChildren();
-			for (auto textArea : textAreas) {
-				auto mlbmf = textArea->getChildByType<MultilineBitmapFont>(0);
-				CCArrayExt<CCLabelBMFont*> labels = mlbmf->getChildren();
-				for (auto label : labels) {
-					label->setString(" ");
+			if (clippingNode) {
+				CCArrayExt<TextArea*> textAreas = clippingNode->getChildren();
+				for (auto textArea : textAreas) {
+					auto mlbmf = textArea->getChildByType<MultilineBitmapFont>(0);
+					CCArrayExt<CCLabelBMFont*> labels = mlbmf->getChildren();
+					for (auto label : labels) {
+						label->setString(" ");
+					}
 				}
 			}
 		}
