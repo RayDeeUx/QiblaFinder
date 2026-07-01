@@ -247,6 +247,7 @@ namespace Utils {
 		compass->addChildAtPosition(needleCenter, Anchor::Center);
 
 		if (Utils::isModLoaded("timestepyt.deltarune_textboxes")) {
+			compass->setScale(.85f);
 			geode::Dispatch<CCNode*, std::string const&, std::string const&> event("timestepyt.deltarune_textboxes/create-dialog-box");
 			event.send(compass, "QiblaFinder", result);
 			return;
