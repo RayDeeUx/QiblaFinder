@@ -269,7 +269,7 @@ namespace Utils {
 		compass->setPositionY(compass->getPositionY() - compassOffset + deltaruneOffset);
 		compass->setZOrder(title->getZOrder() + 1);
 		compass->setID("compass-sprite"_spr);
-		mainLayer->addChild(compass);
+		if (!deltarune) mainLayer->addChild(compass);
 
 		auto needle = CCSprite::create("needle.png"_spr);
 		needle->setZOrder(compass->getZOrder() + 1);
