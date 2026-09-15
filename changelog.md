@@ -1,4 +1,6 @@
 # QiblaFinder Changelog
+## v1.0.5
+- Minor refactors.
 ## v1.0.4
 - Improved compatibility with Deltarune Textboxes.
 ## v1.0.3

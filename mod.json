@@ -1,5 +1,5 @@
 {
-	"geode": "5.7.1",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.qiblafinder",
 	"name": "QiblaFinder",
-	"version": "v1.0.4",
+	"version": "v1.0.5",
 	"developer": "RayDeeUx",
 	"description": "Find the Kaaba/Qibla while playing Geometry Dash!",
-	"repository": "https://github.com/RayDeeUx/QiblaFinder",
+	"repository": "https://codeberg.org/RayDeeUx/QiblaFinder",
 	"settings": {
 		"privacyPolicyWaiverOfLiability": {
 			"name": "Privacy Policy + Waiver of Liability",
