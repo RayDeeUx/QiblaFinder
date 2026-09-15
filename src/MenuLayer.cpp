@@ -10,33 +10,29 @@
 using namespace geode::prelude;
 
 class $modify(MyMenuLayer, MenuLayer) {
-
 	bool init() {
 		if (!MenuLayer::init()) return false;
-
-		const auto manager = Manager::getSharedInstance();
-		if (!manager->userAgentBareMinimumAcquired) {
-			const auto loader = Loader::get();
-			manager->gameVer = loader->getGameVersion();
-			manager->loaderVer = loader->getVersion().toNonVString();
-			manager->modVer = Mod::get()->getVersion().toNonVString();
-			manager->platformName = GEODE_PLATFORM_NAME;
-			manager->userAgentBareMinimumAcquired = true;
-		}
-
-		Utils::findBearingWebAPI(Utils::getDouble("userLatitude"), Utils::getDouble("userLongitude"));
-		Utils::addQiblaFinderButton(getChildByIDRecursive("bottom-menu"), this, menu_selector(MyMenuLayer::onQibla));
-
-		return true;
+		Utils::addQiblaFinderButton(this->getChildByIDRecursive("bottom-menu"), this, menu_selector(MyMenuLayer::onQibla));
 	}
 
 	void onQibla(CCObject* sender) { Utils::handleQibla(); }
 };
 
+$on_game(Loaded) {
+	Manager* manager = Manager::getSharedInstance();
+	Loader* loader = Loader::get();
+	manager->gameVer = loader->getGameVersion();
+	manager->loaderVer = loader->getVersion().toNonVString();
+	manager->modVer = Mod::get()->getVersion().toNonVString();
+	manager->platformName = GEODE_PLATFORM_NAME;
+
+	Utils::findBearingWebAPI(Utils::getDouble("userLatitude"), Utils::getDouble("userLongitude"));
+}
+
 class $modify(MyPauseLayer, PauseLayer) {
 	void customSetup() {
 		PauseLayer::customSetup();
-		Utils::addQiblaFinderButton(getChildByIDRecursive("left-button-menu"), this, menu_selector(MyPauseLayer::onQibla));
+		Utils::addQiblaFinderButton(this->getChildByIDRecursive("left-button-menu"), this, menu_selector(MyPauseLayer::onQibla));
 	}
 	void onQibla(CCObject* sender) { Utils::handleQibla(); }
 };
@@ -44,7 +40,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 class $modify(MyEditLevelLayer, EditLevelLayer) {
 	bool init(GJGameLevel* p0) {
 		if (!EditLevelLayer::init(p0)) return false;
-		Utils::addQiblaFinderButton(getChildByIDRecursive("level-actions-menu"), this, menu_selector(MyEditLevelLayer::onQibla));
+		Utils::addQiblaFinderButton(this->getChildByIDRecursive("level-actions-menu"), this, menu_selector(MyEditLevelLayer::onQibla));
 		return true;
 	}
 	void onQibla(CCObject* sender) { Utils::handleQibla(); }
@@ -53,7 +49,7 @@ class $modify(MyEditLevelLayer, EditLevelLayer) {
 class $modify(MyCreatorLayer, CreatorLayer) {
 	bool init() {
 		if (!CreatorLayer::init()) return false;
-		Utils::addQiblaFinderButton(getChildByIDRecursive("bottom-left-menu"), this, menu_selector(MyCreatorLayer::onQibla));
+		Utils::addQiblaFinderButton(this->getChildByIDRecursive("bottom-left-menu"), this, menu_selector(MyCreatorLayer::onQibla));
 		return true;
 	}
 	void onQibla(CCObject* sender) { Utils::handleQibla(); }
@@ -62,7 +58,7 @@ class $modify(MyCreatorLayer, CreatorLayer) {
 class $modify(MyEditorPauseLayer, EditorPauseLayer) {
 	bool init(LevelEditorLayer* lel) {
 		if (!EditorPauseLayer::init(lel)) return false;
-		Utils::addQiblaFinderButton(getChildByIDRecursive("settings-menu"), this, menu_selector(MyEditorPauseLayer::onQibla), CircleBaseColor::Green, CircleBaseSize::Tiny);
+		Utils::addQiblaFinderButton(this->getChildByIDRecursive("settings-menu"), this, menu_selector(MyEditorPauseLayer::onQibla), CircleBaseColor::Green, CircleBaseSize::Tiny);
 		return true;
 	}
 	void onQibla(CCObject* sender) { Utils::handleQibla(); }
@@ -71,7 +67,7 @@ class $modify(MyEditorPauseLayer, EditorPauseLayer) {
 class $modify(MyLevelInfoLayer, LevelInfoLayer) {
 	bool init(GJGameLevel* p0, bool p1) {
 		if (!LevelInfoLayer::init(p0, p1)) return false;
-		Utils::addQiblaFinderButton(getChildByIDRecursive("left-side-menu"), this, menu_selector(MyLevelInfoLayer::onQibla));
+		Utils::addQiblaFinderButton(this->getChildByIDRecursive("left-side-menu"), this, menu_selector(MyLevelInfoLayer::onQibla));
 		return true;
 	}
 	void onQibla(CCObject* sender) { Utils::handleQibla(); }
