@@ -13,6 +13,7 @@ class $modify(MyMenuLayer, MenuLayer) {
 	bool init() {
 		if (!MenuLayer::init()) return false;
 		Utils::addQiblaFinderButton(this->getChildByIDRecursive("bottom-menu"), this, menu_selector(MyMenuLayer::onQibla));
+		return true;
 	}
 
 	void onQibla(CCObject* sender) { Utils::handleQibla(); }
