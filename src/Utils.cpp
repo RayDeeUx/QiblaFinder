@@ -125,7 +125,7 @@ namespace Utils {
 		req.userAgent(chosenUserAgent);
 
 		req.header("Content-Type", "application/json");
-		req.timeout(std::chrono::seconds(5));
+		req.timeout(asp::Duration::fromSecs(5));
 
 		std::string formattedURL = fmt::format("https://api.aladhan.com/v1/qibla/{}/{}", userLatitude, userLongitude);
 
@@ -279,12 +279,16 @@ namespace Utils {
 		background->setContentSize({420.f, 300.f});
 		mainLayer->addChild(compass);
 
+		if (!Utils::getBool("useAPI")) compass->setPositionY(compass->getPositionY() - 15.f);
+		compass->runAction(CCShow::create());
+
 		const auto textOffset = (manager->requestFailed || !useAPI) ? 60 : 82.5;
 
 		textArea->setPositionY(textArea->getPositionY() + textOffset);
 		title->setPositionY(title->getPositionY() + textOffset);
 		mainMenu->setPositionY(42.4f);
 
+		alert->setID("QiblaAlert");
 		alert->show();
 
 		if (!Utils::getBool("compassAnimations")) return;
