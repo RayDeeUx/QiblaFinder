@@ -59,7 +59,36 @@ class $modify(MyCreatorLayer, CreatorLayer) {
 class $modify(MyEditorPauseLayer, EditorPauseLayer) {
 	bool init(LevelEditorLayer* lel) {
 		if (!EditorPauseLayer::init(lel)) return false;
-		Utils::addQiblaFinderButton(this->getChildByIDRecursive("settings-menu"), this, menu_selector(MyEditorPauseLayer::onQibla), CircleBaseColor::Green, CircleBaseSize::Tiny);
+
+		auto settingsMenu = this->getChildByID("settings-menu");
+		if (!settingsMenu) return true;
+
+		auto bg = NineSlice::create("GJ_button_05.png");
+		bg->setContentSize({82.f, 26.f});
+
+		geode::Label* label = Label::create("QiblaFinder", "bigFont.fnt");
+		label->setLimitLabelWidth(56.f, 0.5f, 0.01f);
+		label->setID("qiblafinder-button-label"_spr);
+
+		CCSprite* sprite = CCSprite::create("kaaba.png"_spr);
+		sprite->setScale(.15f);
+		sprite->setID("qiblafinder-button-sprite"_spr);
+
+		bg->addChild(label);
+		bg->addChild(sprite);
+		bg->setLayout(SimpleRowLayout::create()->setGap(5.f)->setMainAxisScaling(AxisScaling::Scale)->setCrossAxisScaling(AxisScaling::Scale)->setPadding({8.f, 4.f, 8.f, 6.f}));
+		bg->setID("qiblafinder-button-background-sprite"_spr);
+
+		CCMenuItemSpriteExtra* btn = CCMenuItemSpriteExtra::create(bg, this, menu_selector(MyEditorPauseLayer::onQibla));
+		btn->setID("qiblafinder-button"_spr);
+
+		settingsMenu->addChild(btn);
+
+		settingsMenu->runAction(geode::cocos::CallFuncExt::create([btnRef = geode::Ref(btn), settingsMenuRef = geode::Ref(settingsMenu)]() {
+			btnRef->setZOrder(-20261203);
+			settingsMenuRef->updateLayout();
+		}));
+
 		return true;
 	}
 	void onQibla(CCObject* sender) { Utils::handleQibla(); }
